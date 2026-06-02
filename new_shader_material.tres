@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cgn51xtvx1bkt"]
+
+[ext_resource type="Shader" path="res://shaders/wood.gdshader" id="1_tm7hi"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_tm7hi")
+shader_parameter/holePos = null
+shader_parameter/holeDia = 10.0
+shader_parameter/borderDia = 0.0
+shader_parameter/scale = null

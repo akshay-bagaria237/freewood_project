@@ -1,0 +1,93 @@
+[gd_scene load_steps=10 format=3 uid="uid://bbhlsyysn5lx0"]
+
+[ext_resource type="Shader" uid="uid://cpyrllpoet12t" path="res://shaders/buttonTexture.gdshader" id="3_yhylo"]
+[ext_resource type="Texture2D" uid="uid://18ev48cn4p82" path="res://photos/colourRects/red.png" id="4_0xutf"]
+[ext_resource type="Script" uid="uid://dmg75pbc31yyv" path="res://scripts/chest.gd" id="4_w02o5"]
+[ext_resource type="Texture2D" uid="uid://d221d7wbthrxg" path="res://photos/coins/goldCoin.png" id="7_88c7k"]
+[ext_resource type="PackedScene" uid="uid://bga26vr5s8klh" path="res://scenes/button.tscn" id="12_1xpiv"]
+[ext_resource type="Texture2D" uid="uid://cwwp5bywy3cl4" path="res://photos/screens/free_chest_gold.png" id="14_sj8sc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w02o5"]
+shader = ExtResource("3_yhylo")
+shader_parameter/a_min = 0.99
+shader_parameter/factor = 0.3
+
+[sub_resource type="LabelSettings" id="LabelSettings_ilhio"]
+font_size = 32
+font_color = Color(0.965446, 0.93466, 2.00224e-05, 1)
+outline_size = 1
+outline_color = Color(0.66531, 0.64339, 1.34766e-06, 1)
+shadow_size = 3
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+
+[sub_resource type="LabelSettings" id="LabelSettings_euan8"]
+font_size = 24
+font_color = Color(1, 0.995682, 0.880117, 1)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("4_w02o5")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+self_modulate = Color(1, 1, 1, 0.282)
+custom_minimum_size = Vector2(360, 800)
+offset_right = 360.0
+offset_bottom = 800.00024
+mouse_force_pass_scroll_events = false
+color = Color(0.0941176, 0.0941176, 0.0941176, 1)
+
+[node name="coinsParent" type="Node2D" parent="."]
+
+[node name="FreeChest" type="Sprite2D" parent="."]
+modulate = Color(0.9496309, 0.88411665, 0.86062706, 1)
+position = Vector2(181, 350)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("14_sj8sc")
+
+[node name="coin" type="Sprite2D" parent="."]
+modulate = Color(0.92535174, 0.9253534, 0.9253525, 1)
+position = Vector2(142.2222, 600.88904)
+scale = Vector2(1, 1.2)
+texture = ExtResource("7_88c7k")
+
+[node name="Label" type="Label" parent="coin"]
+material = SubResource("ShaderMaterial_w02o5")
+offset_left = 21.1111
+offset_top = -22.7083
+offset_right = 75.1111
+offset_bottom = 22.2917
+text = "x50"
+label_settings = SubResource("LabelSettings_ilhio")
+horizontal_alignment = 1
+
+[node name="exit" type="TouchScreenButton" parent="."]
+self_modulate = Color(0.386232, 0.354076, 0.348312, 0.388235)
+position = Vector2(6.7780156, 8.000002)
+scale = Vector2(0.09, 0.371)
+texture_normal = ExtResource("4_0xutf")
+
+[node name="Label" type="Label" parent="exit"]
+offset_left = 161.265
+offset_top = 5.7775
+offset_right = 216.265
+offset_bottom = 39.7775
+scale = Vector2(15, 3)
+text = "x"
+label_settings = SubResource("LabelSettings_euan8")
+
+[node name="claim2x" parent="." instance=ExtResource("12_1xpiv")]
+position = Vector2(169.66699, 673.667)
+scale = Vector2(0.7, 0.6)
+scale_diff = 0.04
+text = "CLAIM 2x"
+
+[node name="claim" parent="." instance=ExtResource("12_1xpiv")]
+modulate = Color(0.88, 0.95, 0.95, 1)
+position = Vector2(168.66699, 744.44385)
+scale = Vector2(0.5, 0.45)
+modulate_diff = 0.005
+scale_diff = 0.005
+text = "CLAIM"
+
+[connection signal="pressed" from="exit" to="." method="_on_exit_pressed"]
+[connection signal="button_pressed" from="claim2x" to="." method="_on_claim_2x_pressed"]
+[connection signal="button_pressed" from="claim" to="." method="_on_claim_pressed"]

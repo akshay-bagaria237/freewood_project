@@ -1,0 +1,234 @@
+[gd_scene load_steps=16 format=3 uid="uid://bi5q0m0mmvrkb"]
+
+[ext_resource type="Script" uid="uid://dql0gc104e0dc" path="res://scripts/toolSelected.gd" id="1_c8uv3"]
+[ext_resource type="Texture2D" uid="uid://c4m8px8wlhjfg" path="res://photos/screens/toolSelection.png" id="2_gl4ug"]
+[ext_resource type="Shader" uid="uid://dvedo71rr2vwi" path="res://shaders/shimmer.gdshader" id="3_1sx7i"]
+[ext_resource type="FontFile" uid="uid://58a00s0st7ut" path="res://Baloo2-Medium.ttf" id="6_8abr8"]
+[ext_resource type="Texture2D" uid="uid://by8i1x4dpdxfm" path="res://photos/screens/xBG.png" id="6_tfs37"]
+[ext_resource type="Texture2D" uid="uid://dldb6e0c6e6sq" path="res://photos/coins/purpleCoin.png" id="8_gl4ug"]
+[ext_resource type="Texture2D" uid="uid://dq6p4ta2ftuxi" path="res://photos/betterToolFolder/removeScrew128.png" id="8_srrb2"]
+[ext_resource type="Texture2D" uid="uid://b8kss2e7d3ne4" path="res://photos/screens/adLogo.png" id="11_g8v7n"]
+[ext_resource type="PackedScene" uid="uid://bga26vr5s8klh" path="res://scenes/button.tscn" id="11_sgjpw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l4jg6"]
+shader = ExtResource("3_1sx7i")
+shader_parameter/speed = 1.0
+shader_parameter/direction = Vector2(1, 0)
+shader_parameter/width_factor = 0.15
+shader_parameter/shimmer_color = Color(1, 0.9, 0.6, 1)
+shader_parameter/intensity = 0.6
+shader_parameter/loop = true
+shader_parameter/active_time = 1.2
+shader_parameter/pause_time = 2.0
+shader_parameter/fade_ratio = 0.18
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_d6qi1"]
+blend_mode = 3
+
+[sub_resource type="LabelSettings" id="LabelSettings_i3dkx"]
+resource_local_to_scene = true
+font = ExtResource("6_8abr8")
+font_size = 28
+font_color = Color(1, 0.936391, 0.7551, 1)
+outline_size = 2
+outline_color = Color(0.890013, 0.716609, 0, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wewn6"]
+font_size = 32
+font_color = Color(0.999999, 0.959764, 0.844547, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sxhas"]
+font = ExtResource("6_8abr8")
+font_size = 60
+font_color = Color(1, 0.921569, 0.698039, 1)
+outline_size = 1
+outline_color = Color(1, 0.921569, 0.698039, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_mii75"]
+font = ExtResource("6_8abr8")
+font_size = 32
+font_color = Color(1, 0.921569, 0.698039, 1)
+outline_color = Color(1, 0.921569, 0.698039, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 3)
+
+[node name="CanvasLayer" type="CanvasLayer"]
+script = ExtResource("1_c8uv3")
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Node2D"]
+visible = false
+self_modulate = Color(1, 1, 1, 0.34902)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 360.0
+offset_bottom = 800.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0941176, 0.0941176, 0.0941176, 1)
+
+[node name="toolArea" type="Sprite2D" parent="Node2D"]
+position = Vector2(182, 386)
+scale = Vector2(1, 1.2)
+texture = ExtResource("2_gl4ug")
+
+[node name="tool" type="Sprite2D" parent="Node2D"]
+modulate = Color(1.1, 1.1, 1, 1)
+material = SubResource("ShaderMaterial_l4jg6")
+position = Vector2(182, 358)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("8_srrb2")
+
+[node name="tone" type="ColorRect" parent="Node2D"]
+material = SubResource("CanvasItemMaterial_d6qi1")
+offset_right = 360.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(1, 0.93, 0.841, 0.18)
+
+[node name="glow" type="ColorRect" parent="Node2D"]
+visible = false
+offset_right = 360.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="vignette" type="ColorRect" parent="Node2D"]
+visible = false
+offset_right = 360.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Label" type="Label" parent="Node2D"]
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = 29.0
+offset_top = 238.0
+offset_right = 332.0
+offset_bottom = 284.0
+text = "TOOL FUNCTION"
+label_settings = SubResource("LabelSettings_i3dkx")
+horizontal_alignment = 1
+
+[node name="exit" type="TouchScreenButton" parent="Node2D"]
+self_modulate = Color(0.17823, 0.0616594, 0.00125545, 0.341176)
+position = Vector2(301, 236)
+scale = Vector2(0.3, 0.3)
+texture_normal = ExtResource("6_tfs37")
+
+[node name="Label" type="Label" parent="Node2D/exit"]
+offset_left = 39.0
+offset_top = 8.0
+offset_right = 94.0002
+offset_bottom = 53.0
+scale = Vector2(2.667, 2)
+text = "x"
+label_settings = SubResource("LabelSettings_wewn6")
+metadata/_edit_use_anchors_ = true
+
+[node name="timeOut" type="Control" parent="Node2D"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="use" parent="Node2D/timeOut" instance=ExtResource("11_sgjpw")]
+modulate = Color(0.976522, 0.976522, 0.976522, 1)
+position = Vector2(112, 485)
+scale = Vector2(0.532121, 0.532121)
+modulate_diff = 0.01
+scale_diff = 0.03
+
+[node name="Label2" type="Label" parent="Node2D/timeOut/use"]
+offset_left = -56.3636
+offset_top = -50.909
+offset_right = 55.6364
+offset_bottom = 46.091
+text = "USE"
+label_settings = SubResource("LabelSettings_sxhas")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="quit" parent="Node2D/timeOut" instance=ExtResource("11_sgjpw")]
+position = Vector2(256, 485)
+scale = Vector2(0.55, 0.55)
+modulate_diff = 0.0
+scale_diff = 0.0
+
+[node name="Label3" type="Label" parent="Node2D/timeOut/quit"]
+offset_left = -63.6364
+offset_top = -52.7274
+offset_right = 65.3636
+offset_bottom = 44.2726
+text = "QUIT"
+label_settings = SubResource("LabelSettings_sxhas")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="noToolLeft" type="Control" parent="Node2D"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="use_coin" parent="Node2D/noToolLeft" instance=ExtResource("11_sgjpw")]
+modulate = Color(0.993198, 0.993198, 0.993198, 1)
+position = Vector2(112, 485)
+scale = Vector2(0.546259, 0.546259)
+modulate_diff = 0.005
+scale_diff = 0.005
+
+[node name="coin" type="Sprite2D" parent="Node2D/noToolLeft/use_coin"]
+position = Vector2(-56.0896, 0.00012207)
+scale = Vector2(1.80934, 1.80934)
+texture = ExtResource("8_gl4ug")
+
+[node name="Label" type="Label" parent="Node2D/noToolLeft/use_coin/coin"]
+offset_left = 4.0
+offset_top = -25.0
+offset_right = 84.0
+offset_bottom = 27.0
+text = "9999"
+label_settings = SubResource("LabelSettings_mii75")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="watch_Ad" parent="Node2D/noToolLeft" instance=ExtResource("11_sgjpw")]
+modulate = Color(0.986372, 0.986372, 0.986372, 1)
+position = Vector2(256, 485)
+scale = Vector2(0.531164, 0.531164)
+modulate_diff = 0.01
+scale_diff = 0.03
+
+[node name="AdLogo" type="Sprite2D" parent="Node2D/noToolLeft/watch_Ad"]
+self_modulate = Color(0, 0, 0, 0.767)
+position = Vector2(-50, 0)
+scale = Vector2(1.4, 1.68)
+texture = ExtResource("11_g8v7n")
+
+[node name="Label" type="Label" parent="Node2D/noToolLeft/watch_Ad/AdLogo"]
+offset_left = 23.75
+offset_top = -26.0417
+offset_right = 103.75
+offset_bottom = 25.9583
+text = "FREE"
+label_settings = SubResource("LabelSettings_mii75")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="Node2D/exit" to="." method="_on_exit_pressed"]
+[connection signal="button_pressed" from="Node2D/timeOut/use" to="." method="_on_use_button_pressed"]
+[connection signal="button_pressed" from="Node2D/timeOut/quit" to="." method="_on_quit_button_pressed"]
+[connection signal="button_pressed" from="Node2D/noToolLeft/use_coin" to="." method="_on_use_coin_button_pressed"]
+[connection signal="button_pressed" from="Node2D/noToolLeft/watch_Ad" to="." method="_on_watch_ad_button_pressed"]

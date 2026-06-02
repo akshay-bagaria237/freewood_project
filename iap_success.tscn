@@ -1,0 +1,147 @@
+[gd_scene load_steps=16 format=3 uid="uid://c0tn2aauvyfe2"]
+
+[ext_resource type="Script" uid="uid://cog3gwninuw06" path="res://iap_success.gd" id="1_mmane"]
+[ext_resource type="Shader" uid="uid://dvedo71rr2vwi" path="res://shaders/shimmer.gdshader" id="1_qnxbu"]
+[ext_resource type="Texture2D" uid="uid://erhee8hbynl6" path="res://photos/dailyRewards/panel.png" id="3_dp85d"]
+[ext_resource type="Texture2D" uid="uid://bw04sjbc6325m" path="res://photos/screens/rewardsGlow.png" id="3_qkl7v"]
+[ext_resource type="Texture2D" uid="uid://18ev48cn4p82" path="res://photos/colourRects/red.png" id="4_pvpxf"]
+[ext_resource type="PackedScene" uid="uid://bga26vr5s8klh" path="res://scenes/button.tscn" id="5_ry2k1"]
+[ext_resource type="Texture2D" uid="uid://c1pvoaj3lmdhb" path="res://photos/dailyRewards/namePanel.png" id="5_w2aur"]
+[ext_resource type="Texture2D" uid="uid://dq6p4ta2ftuxi" path="res://photos/betterToolFolder/removeScrew128.png" id="6_of04x"]
+[ext_resource type="FontFile" uid="uid://58a00s0st7ut" path="res://Baloo2-Medium.ttf" id="8_x5p8h"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_674vb"]
+shader = ExtResource("1_qnxbu")
+shader_parameter/speed = 1.0
+shader_parameter/direction = Vector2(1, 0)
+shader_parameter/width_factor = 0.5
+shader_parameter/shimmer_color = Color(1, 0.9, 0.6, 1)
+shader_parameter/intensity = 0.3
+shader_parameter/loop = true
+shader_parameter/active_time = 1.2
+shader_parameter/pause_time = 0.8
+shader_parameter/fade_ratio = 0.18
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0dmx4"]
+blend_mode = 3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vcb36"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3d65w"]
+font_size = 30
+font_color = Color(1, 0.997439, 0.919607, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kp4cg"]
+font_size = 24
+font_color = Color(1, 0.968907, 0.879589, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_byo2p"]
+line_spacing = -10.0
+font = ExtResource("8_x5p8h")
+font_size = 24
+font_color = Color(1, 0.99365, 0.840885, 1)
+shadow_size = 2
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+
+[node name="iap_success" type="Node2D"]
+script = ExtResource("1_mmane")
+
+[node name="panel" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_674vb")
+position = Vector2(179, 391.35)
+scale = Vector2(0.9, 0.55)
+texture = ExtResource("3_dp85d")
+
+[node name="RewardsGlow" type="Sprite2D" parent="panel"]
+visible = false
+show_behind_parent = true
+texture = ExtResource("3_qkl7v")
+
+[node name="tone" type="ColorRect" parent="."]
+material = SubResource("CanvasItemMaterial_0dmx4")
+offset_left = -183.0
+offset_top = -376.0
+offset_right = 537.0
+offset_bottom = 1224.0
+mouse_filter = 2
+color = Color(0.91, 0.84, 0.75, 1)
+
+[node name="glow" type="ColorRect" parent="."]
+visible = false
+offset_right = 360.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="vignette" type="ColorRect" parent="."]
+visible = false
+offset_right = 360.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="NamePanel" type="Sprite2D" parent="."]
+modulate = Color(0.733333, 0.733333, 0.733333, 1)
+position = Vector2(180, 240.111)
+scale = Vector2(0.18, 0.135)
+texture = ExtResource("5_w2aur")
+
+[node name="Label" type="Label" parent="."]
+material = SubResource("ShaderMaterial_vcb36")
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = 73.0
+offset_top = 218.0
+offset_right = 287.0
+offset_bottom = 263.0
+text = "SUCCESS"
+label_settings = SubResource("LabelSettings_3d65w")
+horizontal_alignment = 1
+
+[node name="exit" type="TouchScreenButton" parent="."]
+visible = false
+self_modulate = Color(0, 0, 0, 0.156863)
+position = Vector2(285, 270)
+scale = Vector2(0.08, 0.33)
+texture_normal = ExtResource("4_pvpxf")
+
+[node name="Label" type="Label" parent="exit"]
+offset_left = 62.4998
+offset_top = -18.1818
+offset_right = 117.5
+offset_bottom = 15.8182
+scale = Vector2(15, 3)
+text = "9999"
+label_settings = SubResource("LabelSettings_kp4cg")
+metadata/_edit_use_anchors_ = true
+
+[node name="claimButton" parent="." instance=ExtResource("5_ry2k1")]
+modulate = Color(1.2, 1.2, 1.2, 1)
+position = Vector2(173, 483)
+scale = Vector2(0.65, 0.5)
+scene = "res://scenes/gameArea.tscn"
+scale_diff = 0.04
+text = "CLAIM"
+
+[node name="Label2" type="Label" parent="."]
+material = SubResource("ShaderMaterial_vcb36")
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = 60.0
+offset_top = 412.0
+offset_right = 309.0
+offset_bottom = 457.0
+text = "Ads removed forever!!!"
+label_settings = SubResource("LabelSettings_byo2p")
+horizontal_alignment = 1
+
+[node name="product_image" type="Sprite2D" parent="."]
+position = Vector2(177.75, 349.791)
+texture = ExtResource("6_of04x")
+
+[connection signal="button_pressed" from="claimButton" to="." method="_on_claim_button_button_pressed"]

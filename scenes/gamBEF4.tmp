@@ -1,0 +1,420 @@
+[gd_scene load_steps=40 format=3 uid="uid://beh2i77fc6vqw"]
+
+[ext_resource type="Script" path="res://scripts/game_area.gd" id="1_3bt5v"]
+[ext_resource type="Texture2D" uid="uid://difexves27v24" path="res://photos/playingAreaPhotos/normalPlayingArea.png" id="1_c60f7"]
+[ext_resource type="Texture2D" uid="uid://b8bqcwrl7x0r8" path="res://photos/backgroundPhotos/normalbg.png" id="2_6c5op"]
+[ext_resource type="Shader" path="res://shaders/colour.gdshader" id="4_dmhmr"]
+[ext_resource type="Texture2D" uid="uid://dak0mmqicaduc" path="res://photos/toolFolder/normalToolPhotos/removeScrew.png" id="5_ldbom"]
+[ext_resource type="Texture2D" uid="uid://dsv570ud6iog1" path="res://photos/toolFolder/normalToolPhotos/addTime.png" id="5_remds"]
+[ext_resource type="Texture2D" uid="uid://c6ojvofsjiv2a" path="res://photos/toolFolder/normalToolPhotos/addTimePressed.png" id="6_1fm7m"]
+[ext_resource type="Texture2D" uid="uid://ikvup7480kru" path="res://photos/toolFolder/normalToolPhotos/undo.png" id="6_5wgyt"]
+[ext_resource type="Texture2D" uid="uid://cupaqaj4kum8w" path="res://photos/colourRects/white.png" id="7_0scl0"]
+[ext_resource type="Texture2D" uid="uid://bx4jx3b232seq" path="res://photos/toolFolder/normalToolPhotos/removeScrewPressed.png" id="7_d67je"]
+[ext_resource type="Texture2D" uid="uid://dt1n4ul40pwgd" path="res://photos/toolFolder/normalToolPhotos/undoPressed.png" id="9_38l1f"]
+[ext_resource type="Texture2D" uid="uid://18ev48cn4p82" path="res://photos/colourRects/red.png" id="11_si1xv"]
+[ext_resource type="Texture2D" uid="uid://18s30m6k4j58" path="res://photos/toolFolder/normalToolPhotos/timeBG.png" id="12_5k76o"]
+[ext_resource type="Texture2D" uid="uid://b7xmqkxep4phi" path="res://photos/toolFolder/normalToolPhotos/settings.png" id="14_b4gkj"]
+[ext_resource type="PackedScene" uid="uid://dybml6u7q6i4d" path="res://scenes/settings.tscn" id="14_vyepp"]
+[ext_resource type="PackedScene" uid="uid://c8pnm3q0ohu0l" path="res://scenes/coins.tscn" id="17_r5hhw"]
+[ext_resource type="Texture2D" uid="uid://d2qphooionyce" path="res://photos/screens/spotLight.png" id="21_ei7me"]
+[ext_resource type="Texture2D" uid="uid://ctnyfrmm63q64" path="res://photos/colourRects/redRect.png" id="23_tth22"]
+[ext_resource type="PackedScene" uid="uid://bi5q0m0mmvrkb" path="res://scenes/toolSelected.tscn" id="23_vcpvd"]
+[ext_resource type="PackedScene" uid="uid://h5d63xr1njno" path="res://scenes/win_lose.tscn" id="25_u6s3m"]
+[ext_resource type="Texture2D" uid="uid://lmfaf0yya350" path="res://photos/screens/otherHand.png" id="26_im2a7"]
+[ext_resource type="PackedScene" uid="uid://08ytqtaty40" path="res://scenes/particle.tscn" id="27_3qdje"]
+[ext_resource type="PackedScene" uid="uid://bo0ts8se3oowj" path="res://scenes/rewards.tscn" id="28_anbqn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sd3fs"]
+shader = ExtResource("4_dmhmr")
+shader_parameter/bgno = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3od7q"]
+shader = ExtResource("4_dmhmr")
+shader_parameter/bgno = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_i0i6c"]
+font_color = Color(0, 0, 0, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_44q64"]
+shader = ExtResource("4_dmhmr")
+shader_parameter/bgno = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_61s2h"]
+shader = ExtResource("4_dmhmr")
+shader_parameter/bgno = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_en432"]
+font_size = 21
+shadow_size = 0
+
+[sub_resource type="Animation" id="Animation_03vpc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.647059)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.560784)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect2:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.0823529, 0.0823529, 0.0823529, 0.901961)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("hand:skew")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_2gj8y"]
+resource_name = "changeColorRect2ToBlack"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect2:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.0823529, 0.0823529, 0.0823529, 0), Color(0.0823529, 0.0823529, 0.0823529, 0.901961)]
+}
+
+[sub_resource type="Animation" id="Animation_yhs1o"]
+resource_name = "handAnim"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("hand:skew")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.349066, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_sjr3b"]
+resource_name = "noHoleAnim"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:self_modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.560784), Color(1, 1, 1, 0.207843), Color(1, 1, 1, 0.560784)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gatxe"]
+_data = {
+"RESET": SubResource("Animation_03vpc"),
+"changeColorRect2ToBlack": SubResource("Animation_2gj8y"),
+"handAnim": SubResource("Animation_yhs1o"),
+"noHoleAnim": SubResource("Animation_sjr3b")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_10vgm"]
+shader = ExtResource("4_dmhmr")
+shader_parameter/bgno = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_nb3s7"]
+font_size = 64
+shadow_size = 0
+shadow_color = Color(1, 1, 1, 1)
+shadow_offset = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_27ek6"]
+shader = ExtResource("4_dmhmr")
+shader_parameter/bgno = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_10121"]
+line_spacing = -5.0
+font_size = 32
+outline_size = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_3es0u"]
+font_size = 40
+outline_size = 2
+
+[node name="GameArea" type="Node2D"]
+script = ExtResource("1_3bt5v")
+
+[node name="background" type="Sprite2D" parent="."]
+position = Vector2(180, 401)
+scale = Vector2(0.4, 0.407407)
+texture = ExtResource("2_6c5op")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+
+[node name="PlayingArea2" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_sd3fs")
+position = Vector2(180, 358)
+texture = ExtResource("1_c60f7")
+
+[node name="extraHoleContainer" type="Node2D" parent="."]
+
+[node name="woodContainer" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(-13, -65)
+
+[node name="screwContainer" type="Node2D" parent="."]
+
+[node name="toolContainer" type="Node2D" parent="."]
+position = Vector2(0, -14)
+scale = Vector2(0.14, 0.14)
+
+[node name="Timer" type="TouchScreenButton" parent="toolContainer"]
+material = SubResource("ShaderMaterial_3od7q")
+position = Vector2(242.857, 4950)
+scale = Vector2(8, 8)
+texture_normal = ExtResource("5_remds")
+texture_pressed = ExtResource("6_1fm7m")
+
+[node name="White" type="Sprite2D" parent="toolContainer/Timer"]
+position = Vector2(60.7143, 0.893166)
+scale = Vector2(0.063, 0.25)
+texture = ExtResource("7_0scl0")
+
+[node name="Label" type="Label" parent="toolContainer/Timer/White"]
+offset_left = -275.0
+offset_top = -57.143
+offset_right = -238.0
+offset_bottom = -34.143
+scale = Vector2(16, 4.8)
+text = "9999"
+label_settings = SubResource("LabelSettings_i0i6c")
+horizontal_alignment = 1
+
+[node name="removescrew" type="TouchScreenButton" parent="toolContainer"]
+material = SubResource("ShaderMaterial_44q64")
+position = Vector2(1007.14, 4950)
+scale = Vector2(8, 8)
+texture_normal = ExtResource("5_ldbom")
+texture_pressed = ExtResource("7_d67je")
+
+[node name="White" type="Sprite2D" parent="toolContainer/removescrew"]
+position = Vector2(60.7143, 0.893166)
+scale = Vector2(0.063, 0.25)
+texture = ExtResource("7_0scl0")
+
+[node name="Label" type="Label" parent="toolContainer/removescrew/White"]
+offset_left = -275.0
+offset_top = -57.143
+offset_right = -238.0
+offset_bottom = -34.143
+scale = Vector2(16, 4.8)
+text = "9999"
+label_settings = SubResource("LabelSettings_i0i6c")
+horizontal_alignment = 1
+
+[node name="undo" type="TouchScreenButton" parent="toolContainer"]
+material = SubResource("ShaderMaterial_61s2h")
+position = Vector2(1757.14, 4950)
+scale = Vector2(8, 8)
+texture_normal = ExtResource("6_5wgyt")
+texture_pressed = ExtResource("9_38l1f")
+
+[node name="White" type="Sprite2D" parent="toolContainer/undo"]
+position = Vector2(60.7143, 0.893166)
+scale = Vector2(0.063, 0.25)
+texture = ExtResource("7_0scl0")
+
+[node name="Label" type="Label" parent="toolContainer/undo/White"]
+offset_left = -275.0
+offset_top = -57.143
+offset_right = -238.0
+offset_bottom = -34.143
+scale = Vector2(16, 4.8)
+text = "9999"
+label_settings = SubResource("LabelSettings_i0i6c")
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.647059)
+self_modulate = Color(1, 1, 1, 0.560784)
+position = Vector2(182, 86)
+scale = Vector2(2, 0.4)
+texture = ExtResource("11_si1xv")
+
+[node name="Node2D" type="Label" parent="Sprite2D"]
+custom_minimum_size = Vector2(100, 100)
+offset_left = -91.0
+offset_top = -207.5
+offset_right = 269.0
+offset_bottom = -42.5
+scale = Vector2(0.5, 2.5)
+text = "NO HOLES LEFT !!!"
+label_settings = SubResource("LabelSettings_en432")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {
+"": SubResource("AnimationLibrary_gatxe")
+}
+
+[node name="timer" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_10vgm")
+position = Vector2(173, 43)
+scale = Vector2(1, 0.7)
+texture = ExtResource("12_5k76o")
+
+[node name="Node2D" type="Label" parent="timer"]
+custom_minimum_size = Vector2(100, 100)
+offset_left = -286.0
+offset_top = -70.0
+offset_right = 742.0
+offset_bottom = 95.0
+scale = Vector2(0.56, 0.8)
+label_settings = SubResource("LabelSettings_nb3s7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="settingsIcon" type="TouchScreenButton" parent="."]
+material = SubResource("ShaderMaterial_27ek6")
+position = Vector2(9, 12)
+scale = Vector2(0.64, 0.64)
+texture_normal = ExtResource("14_b4gkj")
+
+[node name="settings" parent="." instance=ExtResource("14_vyepp")]
+visible = false
+
+[node name="coinContainer" parent="." instance=ExtResource("17_r5hhw")]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+offset_left = 18.0
+offset_top = 116.0
+offset_right = 153.0
+offset_bottom = 600.0
+color = Color(0.0823529, 0.0823529, 0.0823529, 0.901961)
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+visible = false
+offset_left = 18.0
+offset_top = 116.0
+offset_right = 163.0
+offset_bottom = 600.0
+color = Color(0.0823529, 0.0823529, 0.0823529, 0.901961)
+
+[node name="whiteHoleContainer" type="Node2D" parent="."]
+
+[node name="toolSelected" parent="." instance=ExtResource("23_vcpvd")]
+visible = false
+
+[node name="winLose" parent="." instance=ExtResource("25_u6s3m")]
+visible = false
+
+[node name="rewards" parent="." instance=ExtResource("28_anbqn")]
+visible = false
+
+[node name="fullScreenColorRect" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 360.0
+offset_bottom = 800.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.188235)
+
+[node name="CPUParticles2D" parent="." instance=ExtResource("27_3qdje")]
+
+[node name="SpotLight" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.647059)
+position = Vector2(174, 41)
+scale = Vector2(3.3, 3.3)
+texture = ExtResource("21_ei7me")
+offset = Vector2(1, -4)
+
+[node name="hand" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("26_im2a7")
+offset = Vector2(36, 42)
+
+[node name="forTutorial" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.560784)
+position = Vector2(173, 91)
+scale = Vector2(2, 0.5)
+texture = ExtResource("23_tth22")
+
+[node name="label" type="Label" parent="forTutorial"]
+custom_minimum_size = Vector2(100, 100)
+offset_left = -128.0
+offset_top = -84.0
+offset_right = 900.0
+offset_bottom = 81.0
+scale = Vector2(0.25, 1)
+text = "LEVEL TIMER:
+SHOWS REMAINING TIME"
+label_settings = SubResource("LabelSettings_10121")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="label2" type="Label" parent="forTutorial"]
+visible = false
+custom_minimum_size = Vector2(100, 100)
+offset_left = -117.5
+offset_top = 1020.0
+offset_right = 910.5
+offset_bottom = 1185.0
+scale = Vector2(0.24, 1)
+text = "CLICK ANYWHERE TO CONTINUE"
+label_settings = SubResource("LabelSettings_3es0u")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="toolContainer/Timer" to="." method="_on_timer_pressed"]
+[connection signal="pressed" from="toolContainer/removescrew" to="." method="_on_removescrew_pressed"]
+[connection signal="pressed" from="toolContainer/undo" to="." method="_on_undo_pressed"]
+[connection signal="pressed" from="settingsIcon" to="." method="_on_settings_icon_pressed"]
+[connection signal="canUseTool" from="toolSelected" to="." method="_on_can_use_tool"]
+[connection signal="useTimeOut" from="toolSelected" to="." method="_on_tool_selected_use_time_out"]

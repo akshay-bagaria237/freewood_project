@@ -1,0 +1,338 @@
+[gd_scene load_steps=35 format=3 uid="uid://dpl8n3wn7mg2q"]
+
+[ext_resource type="Script" uid="uid://b7yqa4fhmr5bx" path="res://scripts/before_game.gd" id="1_qy6jm"]
+[ext_resource type="Shader" uid="uid://m16j2rau4hh4" path="res://shaders/removeBlack.gdshader" id="2_i5fjx"]
+[ext_resource type="Texture2D" uid="uid://dnyix0w2f8krh" path="res://photos/BGwithMascot/forestWithMascot.png" id="2_qgco0"]
+[ext_resource type="Shader" uid="uid://cpyrllpoet12t" path="res://shaders/buttonTexture.gdshader" id="2_stbu7"]
+[ext_resource type="PackedScene" uid="uid://7kvqh67ad8dq" path="res://scenes/dust_motes.tscn" id="3_5tlur"]
+[ext_resource type="Texture2D" uid="uid://bkrxjxf7m25k7" path="res://photos/screens/woodenLock.png" id="7_xps0f"]
+[ext_resource type="FontFile" uid="uid://bhnxla6o7q3sx" path="res://Baloo2-Bold.ttf" id="8_fd8ej"]
+[ext_resource type="PackedScene" uid="uid://bga26vr5s8klh" path="res://scenes/button.tscn" id="9_jjesf"]
+[ext_resource type="PackedScene" uid="uid://c8pnm3q0ohu0l" path="res://scenes/coins.tscn" id="10_5kadv"]
+[ext_resource type="Texture2D" uid="uid://b7jlxuf676go4" path="res://photos/texts/freewood.png" id="16_fsvpu"]
+[ext_resource type="PackedScene" uid="uid://dybml6u7q6i4d" path="res://scenes/settings.tscn" id="19_uhlwo"]
+[ext_resource type="FontFile" uid="uid://58a00s0st7ut" path="res://Baloo2-Medium.ttf" id="23_a2coi"]
+[ext_resource type="Texture2D" uid="uid://djbggrbrvuxpo" path="res://photos/screens/dailyRewardsLogo.png" id="23_n7gp6"]
+[ext_resource type="PackedScene" uid="uid://m335lv4ibsah" path="res://scenes/dailyRewards.tscn" id="24_4pbj4"]
+[ext_resource type="PackedScene" uid="uid://c0tn2aauvyfe2" path="res://iap_success.tscn" id="24_kcu02"]
+[ext_resource type="Texture2D" uid="uid://c1pvoaj3lmdhb" path="res://photos/dailyRewards/namePanel.png" id="25_htrfs"]
+[ext_resource type="Texture2D" uid="uid://cx7j1l51cn4k0" path="res://photos/betterButtons/settings.png" id="25_pd2rf"]
+[ext_resource type="Texture2D" uid="uid://yvq40uy5hxdj" path="res://photos/betterButtons/settingsPressed.png" id="28_hwero"]
+[ext_resource type="Texture2D" uid="uid://d0romadgimdar" path="res://photos/betterButtons/noAds.png" id="29_et75r"]
+[ext_resource type="Texture2D" uid="uid://d1tlb8ksxgjuy" path="res://photos/betterButtons/store.png" id="30_p3sjy"]
+[ext_resource type="Shader" uid="uid://dvedo71rr2vwi" path="res://shaders/shimmer.gdshader" id="30_v5gwy"]
+[ext_resource type="Texture2D" uid="uid://be0jht28k8mis" path="res://photos/betterButtons/noAdsPressed.png" id="32_rtkgi"]
+[ext_resource type="Texture2D" uid="uid://blidbmiqi03mq" path="res://photos/betterButtons/storePressed.png" id="34_wt85d"]
+[ext_resource type="Texture2D" uid="uid://du1d2odftu7uh" path="res://photos/betterToolFolder/toolNumArea.png" id="36_05xtx"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2730m"]
+blend_mode = 3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2k6ud"]
+shader = ExtResource("2_i5fjx")
+
+[sub_resource type="LabelSettings" id="LabelSettings_w4rga"]
+line_spacing = -20.0
+font = ExtResource("8_fd8ej")
+font_size = 48
+font_color = Color(1, 0.964522, 0.86072, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 3)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ocqu"]
+shader = ExtResource("2_stbu7")
+shader_parameter/a_min = 0.99
+shader_parameter/factor = 0.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_0yajm"]
+font = ExtResource("23_a2coi")
+font_size = 64
+font_color = Color(0.982024, 0.813643, 0.383994, 1)
+outline_size = 6
+outline_color = Color(0.853358, 0.673822, 0.149932, 1)
+shadow_size = 6
+shadow_color = Color(0.717698, 0.483937, 0, 1)
+shadow_offset = Vector2(2, 3)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k1hfj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_41w3w"]
+font = ExtResource("8_fd8ej")
+font_size = 48
+font_color = Color(1, 0.907343, 0.642585, 1)
+outline_color = Color(0.158091, 0.0470348, 0.00245479, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j1e4d"]
+shader = ExtResource("30_v5gwy")
+shader_parameter/speed = 1.0
+shader_parameter/direction = Vector2(1, 1)
+shader_parameter/width_factor = 0.15
+shader_parameter/shimmer_color = Color(1, 0.9, 0.6, 1)
+shader_parameter/intensity = 0.5
+shader_parameter/loop = true
+shader_parameter/active_time = 1.2
+shader_parameter/pause_time = 2.0
+shader_parameter/fade_ratio = 0.18
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_adujy"]
+shader = ExtResource("30_v5gwy")
+shader_parameter/speed = 1.0
+shader_parameter/direction = Vector2(0.5, 0.5)
+shader_parameter/width_factor = 0.15
+shader_parameter/shimmer_color = Color(1, 0.9, 0.6, 1)
+shader_parameter/intensity = 0.2
+shader_parameter/loop = true
+shader_parameter/active_time = 1.2
+shader_parameter/pause_time = 2.0
+shader_parameter/fade_ratio = 0.18
+
+[sub_resource type="LabelSettings" id="LabelSettings_eubni"]
+line_spacing = -16.0
+font = ExtResource("23_a2coi")
+font_size = 24
+font_color = Color(1, 0.99365, 0.840885, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 2)
+
+[node name="beforeGame" type="Node2D"]
+script = ExtResource("1_qy6jm")
+
+[node name="background" type="Sprite2D" parent="."]
+modulate = Color(0.868985, 0.868985, 0.868985, 1)
+position = Vector2(180, 400)
+scale = Vector2(0.562, 0.562)
+texture = ExtResource("2_qgco0")
+
+[node name="dustMotes" parent="." instance=ExtResource("3_5tlur")]
+visible = false
+
+[node name="tone" type="ColorRect" parent="."]
+visible = false
+material = SubResource("CanvasItemMaterial_2730m")
+offset_right = 360.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(1, 0.93, 0.84, 1)
+
+[node name="glow" type="ColorRect" parent="."]
+visible = false
+mouse_filter = 2
+color = Color(1, 0.8, 0.5, 0.05)
+
+[node name="vignette" type="ColorRect" parent="."]
+visible = false
+mouse_filter = 2
+color = Color(0, 0, 0, 0.12)
+
+[node name="buttonHBox" type="Node2D" parent="."]
+modulate = Color(0.947199, 0.9472, 0.947199, 1)
+material = SubResource("ShaderMaterial_2k6ud")
+
+[node name="theme" parent="buttonHBox" node_paths=PackedStringArray("prevSceneNode") instance=ExtResource("9_jjesf")]
+modulate = Color(1.03488, 1.03488, 1.03488, 1)
+position = Vector2(45, 753)
+scale = Vector2(0.397662, 0.397662)
+scene = "res://scenes/selectFont.tscn"
+prevSceneNode = NodePath("../..")
+idle_delay = 0.6
+idle_time = 1.5
+modulate_diff = 0.01
+scale_diff = 0.015
+text = "THEME"
+
+[node name="play" parent="buttonHBox" node_paths=PackedStringArray("prevSceneNode") instance=ExtResource("9_jjesf")]
+modulate = Color(0.947199, 0.947199, 0.947199, 1)
+position = Vector2(180, 743)
+scale = Vector2(0.71847, 0.71847)
+scene = "res://scenes/gameArea.tscn"
+prevSceneNode = NodePath("../..")
+modulate_diff = 0.03
+scale_diff = 0.05
+text = "PLAY"
+
+[node name="stage" parent="buttonHBox" node_paths=PackedStringArray("prevSceneNode") instance=ExtResource("9_jjesf")]
+modulate = Color(1.03488, 1.03488, 1.03488, 1)
+position = Vector2(314, 757)
+scale = Vector2(0.397662, 0.397662)
+scene = "res://scenes/selectLevel.tscn"
+prevSceneNode = NodePath("../..")
+idle_delay = 0.6
+idle_time = 1.5
+modulate_diff = 0.01
+scale_diff = 0.015
+text = "MODE"
+
+[node name="stageLocked" parent="buttonHBox" node_paths=PackedStringArray("prevSceneNode") instance=ExtResource("9_jjesf")]
+visible = false
+modulate = Color(1.06432, 1.06432, 1.06432, 1)
+position = Vector2(314, 757)
+scale = Vector2(0.418098, 0.418098)
+prevSceneNode = NodePath("../..")
+scaleMul = 1.0
+modulateMul = 1.0
+modulate_diff = 0.0
+scale_diff = 0.0
+
+[node name="WoodenLock" type="Sprite2D" parent="buttonHBox/stageLocked"]
+position = Vector2(-59.5671, 0)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("7_xps0f")
+
+[node name="Label" type="Label" parent="buttonHBox/stageLocked"]
+offset_left = -72.455
+offset_top = -36.5892
+offset_right = 127.545
+offset_bottom = 53.4108
+scale = Vector2(1, 1.15)
+pivot_offset = Vector2(100, 45)
+theme_override_font_sizes/font_size = 24
+text = "Lvl 20"
+label_settings = SubResource("LabelSettings_w4rga")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Node2D" parent="." instance=ExtResource("10_5kadv")]
+modulate = Color(0.920995, 0.920995, 0.920995, 1)
+position = Vector2(73, -5.96047e-07)
+scale = Vector2(0.8, 0.8)
+
+[node name="logo" type="Sprite2D" parent="."]
+self_modulate = Color(0.920995, 0.920995, 0.920994, 1)
+position = Vector2(180, 51)
+texture = ExtResource("16_fsvpu")
+
+[node name="settings" parent="." instance=ExtResource("19_uhlwo")]
+visible = false
+
+[node name="Label2" type="Label" parent="."]
+self_modulate = Color(0.894923, 0.894922, 0.894922, 1)
+material = SubResource("ShaderMaterial_0ocqu")
+offset_top = 243.0
+offset_right = 362.0
+offset_bottom = 346.0
+text = "LEVEL 1000"
+label_settings = SubResource("LabelSettings_0yajm")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="settingsIcon" type="TextureButton" parent="."]
+self_modulate = Color(0.920995, 0.920995, 0.920995, 1)
+material = SubResource("ShaderMaterial_k1hfj")
+offset_left = 12.0
+offset_top = 19.0
+offset_right = 76.0
+offset_bottom = 83.0
+scale = Vector2(0.9, 0.9)
+texture_normal = ExtResource("25_pd2rf")
+texture_pressed = ExtResource("28_hwero")
+metadata/_edit_use_anchors_ = true
+
+[node name="DailyRewardsLogo" type="TextureButton" parent="."]
+offset_left = 287.0
+offset_top = 96.0
+offset_right = 351.0
+offset_bottom = 160.0
+texture_normal = ExtResource("23_n7gp6")
+
+[node name="urgent" type="Sprite2D" parent="DailyRewardsLogo"]
+visible = false
+self_modulate = Color(0.851608, 0.289122, 0.250535, 1)
+position = Vector2(48.727, 13)
+texture = ExtResource("36_05xtx")
+
+[node name="Label" type="Label" parent="DailyRewardsLogo/urgent"]
+offset_left = -8.0
+offset_top = -18.0
+offset_right = 24.0
+offset_bottom = 60.0
+scale = Vector2(0.5, 0.5)
+text = "!"
+label_settings = SubResource("LabelSettings_41w3w")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="dailyRewards" parent="." instance=ExtResource("24_4pbj4")]
+visible = false
+
+[node name="NoAds" type="TextureButton" parent="."]
+material = SubResource("ShaderMaterial_j1e4d")
+offset_left = 12.0
+offset_top = 87.0
+offset_right = 76.0
+offset_bottom = 151.0
+scale = Vector2(0.9, 0.9)
+texture_normal = ExtResource("29_et75r")
+texture_pressed = ExtResource("32_rtkgi")
+metadata/_edit_use_anchors_ = true
+
+[node name="Store" type="TextureButton" parent="."]
+self_modulate = Color(0.960351, 0.960351, 0.960351, 1)
+material = SubResource("ShaderMaterial_adujy")
+offset_left = 12.0
+offset_top = 152.0
+offset_right = 76.0
+offset_bottom = 216.0
+scale = Vector2(0.9, 0.9)
+texture_normal = ExtResource("30_p3sjy")
+texture_pressed = ExtResource("34_wt85d")
+metadata/_edit_use_anchors_ = true
+
+[node name="urgent" type="Sprite2D" parent="Store"]
+visible = false
+self_modulate = Color(0.851608, 0.289122, 0.250535, 1)
+position = Vector2(55.727, 3)
+texture = ExtResource("36_05xtx")
+
+[node name="Label" type="Label" parent="Store/urgent"]
+offset_left = -8.0
+offset_top = -18.0
+offset_right = 24.0
+offset_bottom = 60.0
+scale = Vector2(0.5, 0.5)
+text = "!"
+label_settings = SubResource("LabelSettings_41w3w")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="coinsGenerator" type="Node2D" parent="."]
+
+[node name="iap_success" parent="." instance=ExtResource("24_kcu02")]
+visible = false
+
+[node name="iap_failure" type="Node2D" parent="."]
+visible = false
+
+[node name="panel" type="Sprite2D" parent="iap_failure"]
+modulate = Color(0.821789, 0.821789, 0.821789, 1)
+position = Vector2(180, 100)
+scale = Vector2(0.3, 0.12)
+texture = ExtResource("25_htrfs")
+
+[node name="Label" type="Label" parent="iap_failure"]
+offset_left = 46.0
+offset_top = 69.0
+offset_right = 312.0
+offset_bottom = 132.0
+text = "Cannot connect
+to the store"
+label_settings = SubResource("LabelSettings_eubni")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="button_pressed" from="buttonHBox/theme" to="." method="_on_theme_button_pressed"]
+[connection signal="button_pressed" from="buttonHBox/play" to="." method="_on_play_button_pressed"]
+[connection signal="button_pressed" from="buttonHBox/stage" to="." method="_on_stage_button_pressed"]
+[connection signal="button_pressed" from="buttonHBox/stageLocked" to="." method="_on_stage_locked_button_pressed"]
+[connection signal="button_down" from="settingsIcon" to="." method="_on_settings_icon_button_down"]
+[connection signal="button_up" from="settingsIcon" to="." method="_on_settings_icon_button_up"]
+[connection signal="pressed" from="settingsIcon" to="." method="_on_settings_icon_pressed"]
+[connection signal="pressed" from="DailyRewardsLogo" to="." method="_on_daily_rewards_logo_pressed"]
+[connection signal="button_down" from="NoAds" to="." method="_on_no_ads_button_down"]
+[connection signal="button_up" from="NoAds" to="." method="_on_no_ads_button_up"]
+[connection signal="pressed" from="NoAds" to="." method="_on_no_ads_pressed"]
+[connection signal="button_down" from="Store" to="." method="_on_store_button_down"]
+[connection signal="button_up" from="Store" to="." method="_on_store_button_up"]
+[connection signal="pressed" from="Store" to="." method="_on_store_pressed"]
+[connection signal="claimPressed" from="iap_success" to="." method="_on_iap_success_claim_pressed"]

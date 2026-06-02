@@ -1,0 +1,1405 @@
+[gd_scene load_steps=66 format=3 uid="uid://ct3eue0amuglo"]
+
+[ext_resource type="Script" uid="uid://bqdt0j6ym5mua" path="res://scripts/store.gd" id="1_xunp6"]
+[ext_resource type="Texture2D" uid="uid://cbd4w5ktymg4" path="res://photos/betterBackgrounds/forestBG.png" id="2_0c7uv"]
+[ext_resource type="PackedScene" uid="uid://7kvqh67ad8dq" path="res://scenes/dust_motes.tscn" id="3_umor5"]
+[ext_resource type="Shader" uid="uid://cpyrllpoet12t" path="res://shaders/buttonTexture.gdshader" id="4_a5ir1"]
+[ext_resource type="Texture2D" uid="uid://dt4416jok2uvh" path="res://photos/colourRects/green.png" id="5_ewttm"]
+[ext_resource type="Texture2D" uid="uid://ccmqsqkxwoh60" path="res://photos/screens/noAdsWooden.png" id="5_gt3ls"]
+[ext_resource type="Texture2D" uid="uid://b5m5xxdrngr2c" path="res://photos/colourRects/greenpressed.png" id="6_d1gqx"]
+[ext_resource type="Texture2D" uid="uid://cj4bdwndeseq" path="res://photos/screens/premiumTag.png" id="9_8m564"]
+[ext_resource type="Texture2D" uid="uid://dldb6e0c6e6sq" path="res://photos/coins/purpleCoin.png" id="9_c6wq8"]
+[ext_resource type="Texture2D" uid="uid://bl3thbxtforbd" path="res://photos/betterToolFolder/addTime128Pressed.png" id="10_sobof"]
+[ext_resource type="Texture2D" uid="uid://deel561w2usvo" path="res://photos/screens/storeToolHolder.png" id="11_qs660"]
+[ext_resource type="Texture2D" uid="uid://7sysbnaeqyq2" path="res://photos/screens/greenCircle.png" id="12_7pqfe"]
+[ext_resource type="Texture2D" uid="uid://xjwl8bwcyc67" path="res://photos/screens/storeTop.png" id="13_5gcrq"]
+[ext_resource type="PackedScene" uid="uid://c8pnm3q0ohu0l" path="res://scenes/coins.tscn" id="14_6xjxw"]
+[ext_resource type="PackedScene" uid="uid://dybml6u7q6i4d" path="res://scenes/settings.tscn" id="15_0djot"]
+[ext_resource type="Texture2D" uid="uid://clgnvrqrgji4i" path="res://photos/betterToolFolder/removeScrew128Pressed.png" id="15_rx1gd"]
+[ext_resource type="Shader" uid="uid://drxu851sg4o2i" path="res://shaders/colour.gdshader" id="15_sh7jg"]
+[ext_resource type="Texture2D" uid="uid://opdjk70mgmou" path="res://photos/betterToolFolder/undo128Pressed.png" id="16_1pkcb"]
+[ext_resource type="Material" uid="uid://csbkho2oehkuh" path="res://scenes/store.tres" id="16_egrvm"]
+[ext_resource type="Texture2D" uid="uid://sheai0pymbq6" path="res://photos/screens/storeCoinHolder.png" id="17_ppa7n"]
+[ext_resource type="Material" uid="uid://r6yj0yhprhuv" path="res://scenes/coins.tres" id="19_ou8ay"]
+[ext_resource type="Texture2D" uid="uid://d0vej4tcp8bce" path="res://photos/storePhotos/blueCoins.png" id="21_3tfmt"]
+[ext_resource type="FontFile" uid="uid://58a00s0st7ut" path="res://Baloo2-Medium.ttf" id="22_e285v"]
+[ext_resource type="Texture2D" uid="uid://cbk44rn2m1kjm" path="res://photos/storePhotos/128/purplePurse.png" id="22_veh7v"]
+[ext_resource type="Texture2D" uid="uid://biga3xa341sq3" path="res://photos/storePhotos/128/purpleChest.png" id="23_ysh8a"]
+[ext_resource type="Texture2D" uid="uid://dmaosxcjpxvgr" path="res://photos/storePhotos/128/newGoldHeap.png" id="27_l8lc5"]
+[ext_resource type="Texture2D" uid="uid://c6rts6xc5571o" path="res://photos/storePhotos/128/newGoldBag.png" id="28_8s06n"]
+[ext_resource type="Texture2D" uid="uid://cajqk25ai4l1o" path="res://photos/storePhotos/128/newGoldChest.png" id="29_lwb1k"]
+[ext_resource type="Texture2D" uid="uid://blthujci6h4to" path="res://photos/BgSpecials.png" id="33_5kxvm"]
+[ext_resource type="Texture2D" uid="uid://n5tii8rtw8sw" path="res://photos/screens/unlockStages.png" id="34_sh108"]
+[ext_resource type="Texture2D" uid="uid://cb60deljwth0" path="res://photos/screens/unlockThemes.png" id="35_8rysm"]
+[ext_resource type="Texture2D" uid="uid://dbbo4uquf35eg" path="res://photos/colourRects/darkBlue.png" id="36_uo6w1"]
+[ext_resource type="Texture2D" uid="uid://bv4akw6kpn8g1" path="res://photos/screens/exclusiveTag.png" id="37_40j8d"]
+[ext_resource type="Texture2D" uid="uid://bkm34e05nl7d4" path="res://photos/colourRects/darkBluePressed.png" id="37_xnjiw"]
+[ext_resource type="Texture2D" uid="uid://ddfqo35hd2d1p" path="res://photos/screens/bestValueTag.png" id="39_ise1y"]
+[ext_resource type="Texture2D" uid="uid://6hj1fy5gjpkx" path="res://photos/screens/noTimerWooden.png" id="39_o6re2"]
+[ext_resource type="LabelSettings" uid="uid://c7gscsc5v6f03" path="res://scenes/storeSpecials.tres" id="40_2qevp"]
+[ext_resource type="Texture2D" uid="uid://dyjo124yhn1sa" path="res://photos/screens/doubleCoins.png" id="41_crmy5"]
+[ext_resource type="Texture2D" uid="uid://c7fm6mvgb2snw" path="res://photos/noAdsBg.png" id="42_wj41a"]
+[ext_resource type="Texture2D" uid="uid://cym3hee6epf01" path="res://photos/unlockStages.png" id="43_ltxbt"]
+[ext_resource type="FontFile" uid="uid://bhnxla6o7q3sx" path="res://Baloo2-Bold.ttf" id="46_t5xlt"]
+[ext_resource type="Texture2D" uid="uid://cx7j1l51cn4k0" path="res://photos/betterButtons/settings.png" id="48_4w5a4"]
+[ext_resource type="Texture2D" uid="uid://yvq40uy5hxdj" path="res://photos/betterButtons/settingsPressed.png" id="49_nfi3y"]
+[ext_resource type="Texture2D" uid="uid://c1pvoaj3lmdhb" path="res://photos/dailyRewards/namePanel.png" id="49_yhvk5"]
+[ext_resource type="Texture2D" uid="uid://bkrxjxf7m25k7" path="res://photos/screens/woodenLock.png" id="55_k61ps"]
+[ext_resource type="Texture2D" uid="uid://ctubtmjx6tw8l" path="res://photos/blackRect.png" id="56_005ot"]
+[ext_resource type="Shader" uid="uid://m16j2rau4hh4" path="res://shaders/removeBlack.gdshader" id="56_mthno"]
+[ext_resource type="PackedScene" uid="uid://bga26vr5s8klh" path="res://scenes/button.tscn" id="57_1n5oy"]
+[ext_resource type="PackedScene" uid="uid://c0tn2aauvyfe2" path="res://iap_success.tscn" id="59_kwlki"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1bbbg"]
+font_size = 28
+font_color = Color(0.31624, 0.136568, 0.00350823, 1)
+outline_size = 1
+outline_color = Color(0.243137, 0.117647, 0, 1)
+shadow_size = 2
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bylus"]
+font_size = 24
+font_color = Color(1, 0.921569, 0.698039, 1)
+outline_size = 1
+outline_color = Color(1, 0.921569, 0.698039, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ikpd0"]
+font = ExtResource("22_e285v")
+font_size = 36
+font_color = Color(0.617455, 0.617455, 0.617455, 1)
+outline_size = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_cune8"]
+font_size = 96
+font_color = Color(1, 1, 1, 0.746)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ojhre"]
+font_size = 30
+font_color = Color(1, 0.921569, 0.698039, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dwyat"]
+font_size = 20
+font_color = Color(0.691357, 0.691357, 0.691357, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_han10"]
+font = ExtResource("22_e285v")
+font_size = 22
+font_color = Color(1, 0.921569, 0.698039, 1)
+outline_size = 1
+outline_color = Color(1, 0.921569, 0.698039, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_y16s2"]
+font = ExtResource("22_e285v")
+font_color = Color(0.027451, 0.0156863, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y4lxx"]
+shader = ExtResource("4_a5ir1")
+shader_parameter/a_min = 0.4
+shader_parameter/factor = 0.1
+
+[sub_resource type="LabelSettings" id="LabelSettings_byy0b"]
+font = ExtResource("22_e285v")
+font_size = 40
+font_color = Color(0.976471, 0.858824, 0.639216, 1)
+outline_size = 3
+outline_color = Color(0.996078, 0.870588, 0.654902, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_aufwg"]
+font_size = 26
+font_color = Color(0.0180183, 0.070546, 0.214865, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_arkar"]
+font = ExtResource("46_t5xlt")
+font_size = 36
+font_color = Color(1, 0.921569, 0.698039, 1)
+outline_size = 2
+outline_color = Color(0.54407, 0.433486, 0, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4kius"]
+shader = ExtResource("15_sh7jg")
+shader_parameter/bgno = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pvvv8"]
+shader = ExtResource("56_mthno")
+
+[sub_resource type="LabelSettings" id="LabelSettings_j0c53"]
+line_spacing = -20.0
+font = ExtResource("46_t5xlt")
+font_size = 48
+font_color = Color(1, 0.964522, 0.86072, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6xqgt"]
+font = ExtResource("22_e285v")
+font_size = 24
+font_color = Color(1, 0.99365, 0.840885, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 2)
+
+[node name="store" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_xunp6")
+
+[node name="background" type="Sprite2D" parent="."]
+self_modulate = Color(0.792157, 0.792157, 0.792157, 1)
+position = Vector2(180, 400)
+scale = Vector2(0.4, 0.55)
+texture = ExtResource("2_0c7uv")
+
+[node name="dustMotes" parent="." instance=ExtResource("3_umor5")]
+self_modulate = Color(0.792157, 0.792157, 0.792157, 1)
+
+[node name="tone" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 360.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="glow" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 360.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="vignette" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 360.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="HBoxContainers" type="Control" parent="."]
+anchors_preset = 0
+offset_left = -1.0
+offset_top = 448.0
+offset_right = -1.0
+offset_bottom = 448.0
+
+[node name="Control" type="Node2D" parent="HBoxContainers"]
+position = Vector2(176, -286)
+scale = Vector2(0.7, 0.7)
+
+[node name="BG" type="Sprite2D" parent="HBoxContainers/Control"]
+modulate = Color(0.941176, 0.941176, 0.941176, 1)
+position = Vector2(2.85715, -3.8573)
+scale = Vector2(0.9, 0.75)
+texture = ExtResource("42_wj41a")
+
+[node name="noAds" type="Sprite2D" parent="HBoxContainers/Control"]
+position = Vector2(2.85719, -40.4287)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("5_gt3ls")
+
+[node name="Label" type="Label" parent="HBoxContainers/Control"]
+offset_left = -117.857
+offset_top = -5.71427
+offset_right = 122.143
+offset_bottom = 42.2857
+text = "Remove Ads"
+label_settings = SubResource("LabelSettings_1bbbg")
+horizontal_alignment = 1
+
+[node name="design" parent="HBoxContainers/Control" instance=ExtResource("57_1n5oy")]
+modulate = Color(1.05739, 1.05739, 1.05739, 1)
+position = Vector2(2.42914, 54.7147)
+scale = Vector2(0.534854, 0.427883)
+idle_delay = 0.6
+modulate_diff = 0.01
+scale_diff = 0.0
+
+[node name="rupees" type="Label" parent="HBoxContainers/Control/design"]
+offset_left = -50.4834
+offset_top = -26.8481
+offset_right = 49.5166
+offset_bottom = 18.1519
+scale = Vector2(2, 2.5)
+pivot_offset = Vector2(50, 22.5)
+text = "Rs.199"
+label_settings = SubResource("LabelSettings_bylus")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UnlockStages" type="Sprite2D" parent="HBoxContainers/Control"]
+visible = false
+texture = ExtResource("43_ltxbt")
+
+[node name="PremiumTag" type="Sprite2D" parent="HBoxContainers/Control"]
+modulate = Color(0.894118, 0.894118, 0.894118, 1)
+position = Vector2(-98, -62)
+scale = Vector2(1.1, 1.049)
+texture = ExtResource("9_8m564")
+
+[node name="tools" type="Control" parent="HBoxContainers"]
+modulate = Color(0.905882, 0.905882, 0.905882, 1)
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 62.0
+offset_right = 48.0
+offset_bottom = 102.0
+scale = Vector2(0.95, 0.95)
+
+[node name="toolArea" type="Node2D" parent="HBoxContainers/tools"]
+position = Vector2(63, -209)
+scale = Vector2(0.35, 0.55)
+
+[node name="toolArea" type="Sprite2D" parent="HBoxContainers/tools/toolArea"]
+position = Vector2(-2.85715, 0)
+texture = ExtResource("11_qs660")
+
+[node name="toolName" type="Label" parent="HBoxContainers/tools/toolArea"]
+self_modulate = Color(0.461334, 0.128415, 7.70092e-07, 1)
+offset_left = -145.714
+offset_top = -134.545
+offset_right = 36.286
+offset_bottom = -64.545
+scale = Vector2(1.6, 1)
+text = "TIMER"
+label_settings = SubResource("LabelSettings_ikpd0")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Tool" type="Sprite2D" parent="HBoxContainers/tools/toolArea"]
+position = Vector2(-3.00751, -32.8229)
+scale = Vector2(1.414, 0.9)
+texture = ExtResource("10_sobof")
+
+[node name="brownCircle" type="TouchScreenButton" parent="HBoxContainers/tools/toolArea"]
+position = Vector2(-152.782, 20.5741)
+scale = Vector2(1.6, 1)
+texture_normal = ExtResource("12_7pqfe")
+
+[node name="Label" type="Label" parent="HBoxContainers/tools/toolArea/brownCircle"]
+offset_left = 24.0
+offset_top = -13.0
+offset_right = 55.0
+offset_bottom = 119.0
+scale = Vector2(0.6, 0.6)
+text = "-"
+label_settings = SubResource("LabelSettings_cune8")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="brownCircle2" type="TouchScreenButton" parent="HBoxContainers/tools/toolArea"]
+position = Vector2(47.218, 20.5741)
+scale = Vector2(1.6, 1)
+texture_normal = ExtResource("12_7pqfe")
+
+[node name="Label" type="Label" parent="HBoxContainers/tools/toolArea/brownCircle2"]
+offset_left = 14.0
+offset_top = -13.0
+offset_right = 87.0
+offset_bottom = 162.0
+scale = Vector2(0.5, 0.5)
+text = "+"
+label_settings = SubResource("LabelSettings_cune8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="HBoxContainers/tools/toolArea"]
+self_modulate = Color(0.461334, 0.128415, 7.70092e-07, 1)
+offset_left = -79.0075
+offset_top = 17.4306
+offset_right = 16.9925
+offset_bottom = 78.4306
+scale = Vector2(1.6, 1)
+text = "x1"
+label_settings = SubResource("LabelSettings_ikpd0")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="design" parent="HBoxContainers/tools/toolArea" instance=ExtResource("57_1n5oy")]
+modulate = Color(1.05739, 1.05739, 1.05739, 1)
+position = Vector2(-2.85713, 90.4305)
+scale = Vector2(0.77019, 0.449277)
+idle_delay = 0.6
+modulate_diff = 0.01
+scale_diff = 0.01
+
+[node name="coin" type="Sprite2D" parent="HBoxContainers/tools/toolArea/design"]
+position = Vector2(-59.5498, 0.000244141)
+scale = Vector2(1.81773, 1.94757)
+texture = ExtResource("9_c6wq8")
+
+[node name="Label" type="Label" parent="HBoxContainers/tools/toolArea/design/coin"]
+offset_left = 7.0
+offset_top = -24.0
+offset_right = 87.0
+offset_bottom = 21.0
+scale = Vector2(1, 1.1)
+text = "10"
+label_settings = SubResource("LabelSettings_ojhre")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="toolArea2" type="Sprite2D" parent="HBoxContainers/tools"]
+position = Vector2(181, -209)
+scale = Vector2(0.35, 0.55)
+texture = ExtResource("11_qs660")
+
+[node name="toolName" type="Label" parent="HBoxContainers/tools/toolArea2"]
+self_modulate = Color(0.461334, 0.128415, 7.70092e-07, 1)
+offset_left = -128.872
+offset_top = -132.631
+offset_right = 38.1279
+offset_bottom = -62.6311
+scale = Vector2(1.6, 1)
+text = "UNSCREW"
+label_settings = SubResource("LabelSettings_ikpd0")
+metadata/_edit_use_anchors_ = true
+
+[node name="Tool" type="Sprite2D" parent="HBoxContainers/tools/toolArea2"]
+position = Vector2(0.150391, -32.823)
+scale = Vector2(1.412, 0.9)
+texture = ExtResource("15_rx1gd")
+
+[node name="brownCircle" type="TouchScreenButton" parent="HBoxContainers/tools/toolArea2"]
+position = Vector2(-152.782, 20.5741)
+scale = Vector2(1.6, 1)
+texture_normal = ExtResource("12_7pqfe")
+
+[node name="Label" type="Label" parent="HBoxContainers/tools/toolArea2/brownCircle"]
+offset_left = 24.0
+offset_top = -13.0
+offset_right = 55.0
+offset_bottom = 119.0
+scale = Vector2(0.6, 0.6)
+text = "-"
+label_settings = SubResource("LabelSettings_cune8")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="brownCircle2" type="TouchScreenButton" parent="HBoxContainers/tools/toolArea2"]
+position = Vector2(47.218, 20.5741)
+scale = Vector2(1.6, 1)
+texture_normal = ExtResource("12_7pqfe")
+
+[node name="Label" type="Label" parent="HBoxContainers/tools/toolArea2/brownCircle2"]
+offset_left = 14.0
+offset_top = -13.0
+offset_right = 87.0
+offset_bottom = 162.0
+scale = Vector2(0.5, 0.5)
+text = "+"
+label_settings = SubResource("LabelSettings_cune8")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="HBoxContainers/tools/toolArea2"]
+self_modulate = Color(0.461334, 0.128415, 7.70092e-07, 1)
+offset_left = -79.0075
+offset_top = 17.4306
+offset_right = 16.9925
+offset_bottom = 78.4306
+scale = Vector2(1.6, 1)
+text = "x1"
+label_settings = SubResource("LabelSettings_ikpd0")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="design" parent="HBoxContainers/tools/toolArea2" instance=ExtResource("57_1n5oy")]
+modulate = Color(1.05739, 1.05739, 1.05739, 1)
+position = Vector2(-2.85709, 90.4304)
+scale = Vector2(0.77019, 0.449277)
+idle_delay = 0.6
+modulate_diff = 0.01
+scale_diff = 0.01
+
+[node name="coin" type="Sprite2D" parent="HBoxContainers/tools/toolArea2/design"]
+position = Vector2(-55.8401, 0.000488281)
+scale = Vector2(1.81773, 1.94757)
+texture = ExtResource("9_c6wq8")
+
+[node name="Label" type="Label" parent="HBoxContainers/tools/toolArea2/design/coin"]
+offset_left = 7.0
+offset_top = -24.0
+offset_right = 87.0
+offset_bottom = 21.0
+scale = Vector2(1, 1.1)
+text = "20"
+label_settings = SubResource("LabelSettings_ojhre")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="toolArea3" type="Sprite2D" parent="HBoxContainers/tools"]
+position = Vector2(299, -209)
+scale = Vector2(0.35, 0.55)
+texture = ExtResource("11_qs660")
+
+[node name="toolName" type="Label" parent="HBoxContainers/tools/toolArea3"]
+self_modulate = Color(0.461334, 0.128415, 7.70092e-07, 1)
+offset_left = -77.4436
+offset_top = -130.813
+offset_right = 23.5564
+offset_bottom = -60.813
+scale = Vector2(1.6, 1)
+text = "UNDO"
+label_settings = SubResource("LabelSettings_ikpd0")
+metadata/_edit_use_anchors_ = true
+
+[node name="Tool" type="Sprite2D" parent="HBoxContainers/tools/toolArea3"]
+position = Vector2(-5.86475, -31.0048)
+scale = Vector2(1.412, 0.9)
+texture = ExtResource("16_1pkcb")
+
+[node name="brownCircle" type="TouchScreenButton" parent="HBoxContainers/tools/toolArea3"]
+position = Vector2(-152.782, 20.5741)
+scale = Vector2(1.6, 1)
+texture_normal = ExtResource("12_7pqfe")
+
+[node name="Label" type="Label" parent="HBoxContainers/tools/toolArea3/brownCircle"]
+offset_left = 24.0
+offset_top = -13.0
+offset_right = 55.0
+offset_bottom = 119.0
+scale = Vector2(0.6, 0.6)
+text = "-"
+label_settings = SubResource("LabelSettings_cune8")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="brownCircle2" type="TouchScreenButton" parent="HBoxContainers/tools/toolArea3"]
+position = Vector2(47.218, 20.5741)
+scale = Vector2(1.6, 1)
+texture_normal = ExtResource("12_7pqfe")
+
+[node name="Label" type="Label" parent="HBoxContainers/tools/toolArea3/brownCircle2"]
+offset_left = 14.0
+offset_top = -13.0
+offset_right = 87.0
+offset_bottom = 162.0
+scale = Vector2(0.5, 0.5)
+text = "+"
+label_settings = SubResource("LabelSettings_cune8")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="HBoxContainers/tools/toolArea3"]
+self_modulate = Color(0.461334, 0.128415, 7.70092e-07, 1)
+offset_left = -79.0076
+offset_top = 17.4306
+offset_right = 16.9924
+offset_bottom = 78.4306
+scale = Vector2(1.6, 1)
+text = "x1"
+label_settings = SubResource("LabelSettings_ikpd0")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="design" parent="HBoxContainers/tools/toolArea3" instance=ExtResource("57_1n5oy")]
+modulate = Color(1.05739, 1.05739, 1.05739, 1)
+position = Vector2(-2.85712, 90.4304)
+scale = Vector2(0.77019, 0.449277)
+idle_delay = 0.6
+modulate_diff = 0.01
+scale_diff = 0.01
+
+[node name="coin" type="Sprite2D" parent="HBoxContainers/tools/toolArea3/design"]
+position = Vector2(-55.645, 0.000488281)
+scale = Vector2(1.81773, 1.94757)
+texture = ExtResource("9_c6wq8")
+
+[node name="Label" type="Label" parent="HBoxContainers/tools/toolArea3/design/coin"]
+offset_left = 7.0
+offset_top = -24.0
+offset_right = 87.0
+offset_bottom = 21.0
+scale = Vector2(1, 1.1)
+text = "5"
+label_settings = SubResource("LabelSettings_ojhre")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="VBoxContainer" parent="HBoxContainers"]
+layout_mode = 0
+offset_left = -230.0
+offset_top = -52.0
+offset_right = 1110.0
+offset_bottom = 447.0
+scale = Vector2(0.243, 0.45)
+pivot_offset = Vector2(329, 0)
+theme_override_constants/separation = 15
+
+[node name="VBox2" type="HBoxContainer" parent="HBoxContainers/HBoxContainer"]
+modulate = Color(0.960784, 0.960784, 0.960784, 1)
+material = ExtResource("19_ou8ay")
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainers/HBoxContainer/VBox2"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+texture = ExtResource("17_ppa7n")
+
+[node name="coinNum" type="Label" parent="HBoxContainers/HBoxContainer/VBox2/TextureRect"]
+self_modulate = Color(0.386247, 0.0976098, 3.60981e-07, 1)
+layout_mode = 0
+offset_left = 71.857
+offset_top = 132.308
+offset_right = 151.857
+offset_bottom = 160.308
+scale = Vector2(2.417, 1.538)
+text = "x100"
+label_settings = SubResource("LabelSettings_dwyat")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="design" parent="HBoxContainers/HBoxContainer/VBox2/TextureRect" instance=ExtResource("57_1n5oy")]
+modulate = Color(1.05739, 1.05739, 1.05739, 1)
+position = Vector2(161, 199)
+scale = Vector2(1.02692, 0.481369)
+idle_delay = 0.6
+modulate_diff = 0.01
+scale_diff = 0.01
+
+[node name="rupees" type="Label" parent="HBoxContainers/HBoxContainer/VBox2/TextureRect/design"]
+self_modulate = Color(0.995397, 0.942816, 0.936396, 1)
+offset_left = -54.0
+offset_top = -30.0
+offset_right = 58.0002
+offset_bottom = 28.0
+scale = Vector2(2.5, 3.2)
+pivot_offset = Vector2(56, 29)
+text = "Rs.99"
+label_settings = SubResource("LabelSettings_han10")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="blueCoins" type="Sprite2D" parent="HBoxContainers/HBoxContainer/VBox2/TextureRect"]
+position = Vector2(161.857, 65.1282)
+scale = Vector2(1.3, 0.813)
+texture = ExtResource("21_3tfmt")
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainers/HBoxContainer/VBox2"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+texture = ExtResource("17_ppa7n")
+stretch_mode = 4
+
+[node name="coinNum" type="Label" parent="HBoxContainers/HBoxContainer/VBox2/TextureRect2"]
+self_modulate = Color(0.386247, 0.0976098, 3.60981e-07, 1)
+layout_mode = 0
+offset_left = 71.857
+offset_top = 132.308
+offset_right = 151.857
+offset_bottom = 160.308
+scale = Vector2(2.417, 1.538)
+text = "x250"
+label_settings = SubResource("LabelSettings_dwyat")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="design" parent="HBoxContainers/HBoxContainer/VBox2/TextureRect2" instance=ExtResource("57_1n5oy")]
+modulate = Color(1.05739, 1.05739, 1.05739, 1)
+position = Vector2(161, 199)
+scale = Vector2(1.02692, 0.481369)
+idle_delay = 0.6
+modulate_diff = 0.01
+scale_diff = 0.01
+
+[node name="rupees" type="Label" parent="HBoxContainers/HBoxContainer/VBox2/TextureRect2/design"]
+self_modulate = Color(0.995397, 0.942816, 0.936396, 1)
+offset_left = -54.0
+offset_top = -30.0
+offset_right = 58.0002
+offset_bottom = 28.0
+scale = Vector2(2.5, 3.2)
+pivot_offset = Vector2(56, 29)
+text = "Rs.199"
+label_settings = SubResource("LabelSettings_han10")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bluePurse" type="Sprite2D" parent="HBoxContainers/HBoxContainer/VBox2/TextureRect2"]
+position = Vector2(159, 68.8548)
+scale = Vector2(2, 1.07692)
+texture = ExtResource("22_veh7v")
+
+[node name="TextureRect3" type="TextureRect" parent="HBoxContainers/HBoxContainer/VBox2"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+texture = ExtResource("17_ppa7n")
+stretch_mode = 4
+
+[node name="coinNum" type="Label" parent="HBoxContainers/HBoxContainer/VBox2/TextureRect3"]
+self_modulate = Color(0.386247, 0.0976098, 3.60981e-07, 1)
+layout_mode = 0
+offset_left = 71.857
+offset_top = 132.308
+offset_right = 151.857
+offset_bottom = 160.308
+scale = Vector2(2.417, 1.538)
+text = "x500"
+label_settings = SubResource("LabelSettings_dwyat")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="design" parent="HBoxContainers/HBoxContainer/VBox2/TextureRect3" instance=ExtResource("57_1n5oy")]
+modulate = Color(1.05739, 1.05739, 1.05739, 1)
+position = Vector2(161, 199)
+scale = Vector2(1.02692, 0.481369)
+idle_delay = 0.6
+modulate_diff = 0.01
+scale_diff = 0.01
+
+[node name="rupees" type="Label" parent="HBoxContainers/HBoxContainer/VBox2/TextureRect3/design"]
+self_modulate = Color(0.995397, 0.942816, 0.936396, 1)
+offset_left = -54.0
+offset_top = -30.0
+offset_right = 58.0002
+offset_bottom = 28.0
+scale = Vector2(2.5, 3.2)
+pivot_offset = Vector2(56, 29)
+text = "Rs.349"
+label_settings = SubResource("LabelSettings_han10")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="blueChest" type="Sprite2D" parent="HBoxContainers/HBoxContainer/VBox2/TextureRect3"]
+position = Vector2(167.571, 72.7522)
+scale = Vector2(1.857, 1)
+texture = ExtResource("23_ysh8a")
+
+[node name="TextureRect4" type="TextureRect" parent="HBoxContainers/HBoxContainer/VBox2"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+texture = ExtResource("17_ppa7n")
+stretch_mode = 4
+
+[node name="coinNum" type="Label" parent="HBoxContainers/HBoxContainer/VBox2/TextureRect4"]
+self_modulate = Color(0.386247, 0.0976098, 3.60981e-07, 1)
+layout_mode = 0
+offset_left = 71.857
+offset_top = 132.308
+offset_right = 151.857
+offset_bottom = 160.308
+scale = Vector2(2.417, 1.538)
+text = "x1000"
+label_settings = SubResource("LabelSettings_dwyat")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="design" parent="HBoxContainers/HBoxContainer/VBox2/TextureRect4" instance=ExtResource("57_1n5oy")]
+modulate = Color(1.05739, 1.05739, 1.05739, 1)
+position = Vector2(161, 199)
+scale = Vector2(1.02692, 0.481369)
+idle_delay = 0.6
+modulate_diff = 0.01
+scale_diff = 0.01
+
+[node name="rupees" type="Label" parent="HBoxContainers/HBoxContainer/VBox2/TextureRect4/design"]
+self_modulate = Color(0.995397, 0.942816, 0.936396, 1)
+offset_left = -54.0
+offset_top = -30.0
+offset_right = 58.0
+offset_bottom = 28.0
+scale = Vector2(2.5, 3.2)
+pivot_offset = Vector2(56, 29)
+text = "Rs.599"
+label_settings = SubResource("LabelSettings_han10")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="blueChest" type="Sprite2D" parent="HBoxContainers/HBoxContainer/VBox2/TextureRect4"]
+position = Vector2(206.429, 82.0368)
+scale = Vector2(1.5, 0.808)
+texture = ExtResource("23_ysh8a")
+
+[node name="blueChest2" type="Sprite2D" parent="HBoxContainers/HBoxContainer/VBox2/TextureRect4"]
+position = Vector2(106.179, 81.1136)
+scale = Vector2(1.5, 0.808)
+texture = ExtResource("23_ysh8a")
+
+[node name="VBox3" type="HBoxContainer" parent="HBoxContainers/HBoxContainer"]
+modulate = Color(0.960784, 0.960784, 0.960784, 1)
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainers/HBoxContainer/VBox3"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+texture = ExtResource("17_ppa7n")
+stretch_mode = 4
+
+[node name="coinNum" type="Label" parent="HBoxContainers/HBoxContainer/VBox3/TextureRect2"]
+self_modulate = Color(0.386247, 0.0976098, 3.60981e-07, 1)
+layout_mode = 0
+offset_left = 71.857
+offset_top = 132.308
+offset_right = 151.857
+offset_bottom = 160.308
+scale = Vector2(2.417, 1.538)
+text = "x1000"
+label_settings = SubResource("LabelSettings_dwyat")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="design" parent="HBoxContainers/HBoxContainer/VBox3/TextureRect2" instance=ExtResource("57_1n5oy")]
+modulate = Color(1.05739, 1.05739, 1.05739, 1)
+position = Vector2(161, 199)
+scale = Vector2(1.02692, 0.481369)
+idle_delay = 0.6
+modulate_diff = 0.01
+scale_diff = 0.01
+
+[node name="rupees" type="Label" parent="HBoxContainers/HBoxContainer/VBox3/TextureRect2/design"]
+self_modulate = Color(0.995397, 0.942816, 0.936396, 1)
+offset_left = -54.0
+offset_top = -30.0
+offset_right = 58.0002
+offset_bottom = 28.0
+scale = Vector2(2.5, 3.2)
+pivot_offset = Vector2(56, 29)
+text = "Rs.79"
+label_settings = SubResource("LabelSettings_han10")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GoldHeap" type="Sprite2D" parent="HBoxContainers/HBoxContainer/VBox3/TextureRect2"]
+position = Vector2(157.571, 75.0428)
+scale = Vector2(1.71429, 0.923077)
+texture = ExtResource("27_l8lc5")
+
+[node name="TextureRect3" type="TextureRect" parent="HBoxContainers/HBoxContainer/VBox3"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+texture = ExtResource("17_ppa7n")
+stretch_mode = 4
+
+[node name="coinNum" type="Label" parent="HBoxContainers/HBoxContainer/VBox3/TextureRect3"]
+self_modulate = Color(0.386247, 0.0976098, 3.60981e-07, 1)
+layout_mode = 0
+offset_left = 71.857
+offset_top = 132.308
+offset_right = 151.857
+offset_bottom = 160.308
+scale = Vector2(2.417, 1.538)
+text = "x2000"
+label_settings = SubResource("LabelSettings_dwyat")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="design" parent="HBoxContainers/HBoxContainer/VBox3/TextureRect3" instance=ExtResource("57_1n5oy")]
+modulate = Color(1.05739, 1.05739, 1.05739, 1)
+position = Vector2(161, 199)
+scale = Vector2(1.02692, 0.481369)
+idle_delay = 0.6
+modulate_diff = 0.01
+scale_diff = 0.01
+
+[node name="rupees" type="Label" parent="HBoxContainers/HBoxContainer/VBox3/TextureRect3/design"]
+self_modulate = Color(0.995397, 0.942816, 0.936396, 1)
+offset_left = -54.0
+offset_top = -30.0
+offset_right = 58.0002
+offset_bottom = 28.0
+scale = Vector2(2.5, 3.2)
+pivot_offset = Vector2(56, 29)
+text = "Rs.149"
+label_settings = SubResource("LabelSettings_han10")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GoldCoinBag" type="Sprite2D" parent="HBoxContainers/HBoxContainer/VBox3/TextureRect3"]
+position = Vector2(160.429, 75.6924)
+scale = Vector2(1.75, 0.943)
+texture = ExtResource("28_8s06n")
+
+[node name="TextureRect4" type="TextureRect" parent="HBoxContainers/HBoxContainer/VBox3"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+texture = ExtResource("17_ppa7n")
+stretch_mode = 4
+
+[node name="coinNum" type="Label" parent="HBoxContainers/HBoxContainer/VBox3/TextureRect4"]
+self_modulate = Color(0.386247, 0.0976098, 3.60981e-07, 1)
+layout_mode = 0
+offset_left = 71.857
+offset_top = 132.308
+offset_right = 151.857
+offset_bottom = 160.308
+scale = Vector2(2.417, 1.538)
+text = "x4000"
+label_settings = SubResource("LabelSettings_dwyat")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="design" parent="HBoxContainers/HBoxContainer/VBox3/TextureRect4" instance=ExtResource("57_1n5oy")]
+modulate = Color(1.05739, 1.05739, 1.05739, 1)
+position = Vector2(161, 199)
+scale = Vector2(1.02692, 0.481369)
+idle_delay = 0.6
+modulate_diff = 0.01
+scale_diff = 0.01
+
+[node name="rupees" type="Label" parent="HBoxContainers/HBoxContainer/VBox3/TextureRect4/design"]
+self_modulate = Color(0.995397, 0.942816, 0.936396, 1)
+offset_left = -54.0
+offset_top = -30.0
+offset_right = 58.0002
+offset_bottom = 28.0
+scale = Vector2(2.5, 3.2)
+pivot_offset = Vector2(56, 29)
+text = "Rs.249"
+label_settings = SubResource("LabelSettings_han10")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GoldCoinChest" type="Sprite2D" parent="HBoxContainers/HBoxContainer/VBox3/TextureRect4"]
+position = Vector2(160.429, 76.5129)
+scale = Vector2(1.71429, 0.923077)
+texture = ExtResource("29_lwb1k")
+
+[node name="TextureRect5" type="TextureRect" parent="HBoxContainers/HBoxContainer/VBox3"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+texture = ExtResource("17_ppa7n")
+stretch_mode = 4
+
+[node name="coinNum" type="Label" parent="HBoxContainers/HBoxContainer/VBox3/TextureRect5"]
+self_modulate = Color(0.386247, 0.0976098, 3.60981e-07, 1)
+layout_mode = 0
+offset_left = 71.857
+offset_top = 132.308
+offset_right = 151.857
+offset_bottom = 160.308
+scale = Vector2(2.417, 1.538)
+text = "x8000"
+label_settings = SubResource("LabelSettings_dwyat")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="design" parent="HBoxContainers/HBoxContainer/VBox3/TextureRect5" instance=ExtResource("57_1n5oy")]
+modulate = Color(1.05739, 1.05739, 1.05739, 1)
+position = Vector2(161, 199)
+scale = Vector2(1.02692, 0.481369)
+idle_delay = 0.6
+modulate_diff = 0.01
+scale_diff = 0.01
+
+[node name="rupees" type="Label" parent="HBoxContainers/HBoxContainer/VBox3/TextureRect5/design"]
+self_modulate = Color(0.995397, 0.942816, 0.936396, 1)
+offset_left = -54.0
+offset_top = -30.0
+offset_right = 58.0002
+offset_bottom = 28.0
+scale = Vector2(2.5, 3.2)
+pivot_offset = Vector2(56, 29)
+text = "Rs.399"
+label_settings = SubResource("LabelSettings_han10")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GoldCoinChest2" type="Sprite2D" parent="HBoxContainers/HBoxContainer/VBox3/TextureRect5"]
+position = Vector2(211.857, 77.1623)
+scale = Vector2(1.25, 0.673)
+texture = ExtResource("29_lwb1k")
+
+[node name="GoldCoinChest" type="Sprite2D" parent="HBoxContainers/HBoxContainer/VBox3/TextureRect5"]
+position = Vector2(97.5714, 92.5469)
+scale = Vector2(1.25, 0.673)
+texture = ExtResource("29_lwb1k")
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="HBoxContainers"]
+visible = false
+layout_mode = 0
+offset_left = -148.0
+offset_top = 196.0
+offset_right = 832.0
+offset_bottom = 438.0
+scale = Vector2(0.52, 0.68)
+pivot_offset = Vector2(329, 0)
+theme_override_constants/separation = 10
+
+[node name="VBox2" type="VBoxContainer" parent="HBoxContainers/HBoxContainer4"]
+material = ExtResource("16_egrvm")
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainers/HBoxContainer4/VBox2"]
+self_modulate = Color(0.878431, 0.878431, 0.878431, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+texture = ExtResource("33_5kxvm")
+
+[node name="coinNum2" type="Label" parent="HBoxContainers/HBoxContainer4/VBox2/TextureRect"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 5.04605
+offset_top = 78.5822
+offset_right = 177.046
+offset_bottom = 159.583
+scale = Vector2(1.8, 1.538)
+text = "UNLOCK ALL STAGES"
+label_settings = SubResource("LabelSettings_y16s2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TouchScreenButton" type="TextureButton" parent="HBoxContainers/HBoxContainer4/VBox2/TextureRect"]
+modulate = Color(0.555, 0.994, 0, 0)
+material = SubResource("ShaderMaterial_y4lxx")
+layout_mode = 0
+offset_left = 65.0
+offset_top = 157.353
+offset_right = 397.0
+offset_bottom = 245.353
+scale = Vector2(0.6, 0.7)
+texture_normal = ExtResource("5_ewttm")
+texture_pressed = ExtResource("6_d1gqx")
+
+[node name="design" parent="HBoxContainers/HBoxContainer4/VBox2/TextureRect" instance=ExtResource("57_1n5oy")]
+modulate = Color(1.05739, 1.05739, 1.05739, 1)
+position = Vector2(162.264, 185.429)
+scale = Vector2(0.909252, 0.534854)
+idle_delay = 0.6
+modulate_diff = 0.01
+
+[node name="rupees" type="Label" parent="HBoxContainers/HBoxContainer4/VBox2/TextureRect/design"]
+self_modulate = Color(0.995397, 0.942816, 0.936396, 1)
+offset_left = -105.0
+offset_top = -64.0
+offset_right = 109.0
+offset_bottom = 50.0
+scale = Vector2(1, 1.6)
+pivot_offset = Vector2(107, 57)
+text = "Rs.599
+"
+label_settings = SubResource("LabelSettings_byy0b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UnlockStages" type="Sprite2D" parent="HBoxContainers/HBoxContainer4/VBox2/TextureRect"]
+self_modulate = Color(0.980392, 0.980392, 0.980392, 1)
+position = Vector2(161.692, 79.4117)
+scale = Vector2(1.8, 1.385)
+texture = ExtResource("34_sh108")
+
+[node name="PremiumTag" type="Sprite2D" parent="HBoxContainers/HBoxContainer4/VBox2/TextureRect"]
+self_modulate = Color(0.847059, 0.847059, 0.847059, 1)
+position = Vector2(77.0769, 60.2942)
+scale = Vector2(1.92308, 1.47059)
+texture = ExtResource("9_8m564")
+
+[node name="VBox3" type="VBoxContainer" parent="HBoxContainers/HBoxContainer4"]
+material = ExtResource("16_egrvm")
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainers/HBoxContainer4/VBox3"]
+self_modulate = Color(0.878431, 0.878431, 0.878431, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+texture = ExtResource("33_5kxvm")
+stretch_mode = 4
+
+[node name="coinNum" type="Label" parent="HBoxContainers/HBoxContainer4/VBox3/TextureRect2"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 5.92303
+offset_top = 77.3532
+offset_right = 177.923
+offset_bottom = 158.353
+scale = Vector2(1.8, 1.538)
+text = "UNLOCK ALL THEMES"
+label_settings = SubResource("LabelSettings_y16s2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TouchScreenButton" type="TextureButton" parent="HBoxContainers/HBoxContainer4/VBox3/TextureRect2"]
+modulate = Color(0.555, 0.994, 0, 0)
+material = SubResource("ShaderMaterial_y4lxx")
+layout_mode = 0
+offset_left = 65.0
+offset_top = 157.353
+offset_right = 397.0
+offset_bottom = 245.353
+scale = Vector2(0.6, 0.7)
+texture_normal = ExtResource("5_ewttm")
+texture_pressed = ExtResource("6_d1gqx")
+
+[node name="design" parent="HBoxContainers/HBoxContainer4/VBox3/TextureRect2" instance=ExtResource("57_1n5oy")]
+modulate = Color(1.05739, 1.05739, 1.05739, 1)
+position = Vector2(162.264, 185.429)
+scale = Vector2(0.909252, 0.534854)
+idle_delay = 0.6
+modulate_diff = 0.01
+
+[node name="rupees" type="Label" parent="HBoxContainers/HBoxContainer4/VBox3/TextureRect2/design"]
+self_modulate = Color(0.995397, 0.942816, 0.936396, 1)
+offset_left = -105.0
+offset_top = -64.0
+offset_right = 109.0
+offset_bottom = 50.0
+scale = Vector2(1, 1.6)
+pivot_offset = Vector2(107, 57)
+text = "Rs. 399
+"
+label_settings = SubResource("LabelSettings_byy0b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UnlockThemes" type="Sprite2D" parent="HBoxContainers/HBoxContainer4/VBox3"]
+self_modulate = Color(0.955963, 0.955963, 0.955963, 1)
+position = Vector2(158.615, 77.9411)
+scale = Vector2(1.949, 1.5)
+texture = ExtResource("35_8rysm")
+
+[node name="ExclusiveTag" type="Sprite2D" parent="HBoxContainers/HBoxContainer4/VBox3"]
+self_modulate = Color(0.899258, 0.899258, 0.899258, 1)
+position = Vector2(270.154, 200)
+scale = Vector2(1.3, 1)
+texture = ExtResource("37_40j8d")
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="HBoxContainers"]
+layout_mode = 0
+offset_left = -150.0
+offset_top = 191.0
+offset_right = 520.0
+offset_bottom = 431.0
+scale = Vector2(0.459, 0.6)
+pivot_offset = Vector2(329, 0)
+theme_override_constants/separation = 30
+
+[node name="VBox2" type="VBoxContainer" parent="HBoxContainers/HBoxContainer5"]
+material = ExtResource("16_egrvm")
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainers/HBoxContainer5/VBox2"]
+self_modulate = Color(0.878431, 0.878431, 0.878431, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+texture = ExtResource("33_5kxvm")
+
+[node name="coinNum" type="Label" parent="HBoxContainers/HBoxContainer5/VBox2/TextureRect"]
+layout_mode = 0
+offset_left = 7.84612
+offset_top = 77.3531
+offset_right = 179.846
+offset_bottom = 158.353
+scale = Vector2(1.8, 1.538)
+text = "NO TIMER "
+label_settings = ExtResource("40_2qevp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="design" parent="HBoxContainers/HBoxContainer5/VBox2/TextureRect" instance=ExtResource("57_1n5oy")]
+modulate = Color(1.05739, 1.05739, 1.05739, 1)
+position = Vector2(162.264, 185.429)
+scale = Vector2(0.909252, 0.534854)
+idle_delay = 0.6
+modulate_diff = 0.01
+
+[node name="rupees" type="Label" parent="HBoxContainers/HBoxContainer5/VBox2/TextureRect/design"]
+self_modulate = Color(0.995397, 0.942816, 0.936396, 1)
+offset_left = -105.0
+offset_top = -64.0
+offset_right = 109.0
+offset_bottom = 50.0
+scale = Vector2(1, 1.6)
+pivot_offset = Vector2(107, 57)
+text = "Rs.249"
+label_settings = SubResource("LabelSettings_byy0b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NoTimer" type="Sprite2D" parent="HBoxContainers/HBoxContainer5/VBox2/TextureRect"]
+position = Vector2(161.692, 78.53)
+scale = Vector2(1.624, 1.25)
+texture = ExtResource("39_o6re2")
+
+[node name="ExclusiveTag" type="Sprite2D" parent="HBoxContainers/HBoxContainer5/VBox2/TextureRect"]
+self_modulate = Color(0.878431, 0.878431, 0.878431, 1)
+position = Vector2(270.154, 200)
+scale = Vector2(1.3, 1)
+texture = ExtResource("37_40j8d")
+
+[node name="VBox3" type="VBoxContainer" parent="HBoxContainers/HBoxContainer5"]
+material = ExtResource("16_egrvm")
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainers/HBoxContainer5/VBox3"]
+self_modulate = Color(0.878431, 0.878431, 0.878431, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+texture = ExtResource("33_5kxvm")
+stretch_mode = 4
+
+[node name="coinNum" type="Label" parent="HBoxContainers/HBoxContainer5/VBox3/TextureRect2"]
+layout_mode = 0
+offset_left = 9.76923
+offset_top = 75.8821
+offset_right = 181.769
+offset_bottom = 156.882
+scale = Vector2(1.8, 1.538)
+text = "DOUBLE COINS"
+label_settings = ExtResource("40_2qevp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="design" parent="HBoxContainers/HBoxContainer5/VBox3/TextureRect2" instance=ExtResource("57_1n5oy")]
+modulate = Color(1.05739, 1.05739, 1.05739, 1)
+position = Vector2(162.264, 185.429)
+scale = Vector2(0.909252, 0.534854)
+idle_delay = 0.6
+modulate_diff = 0.01
+
+[node name="rupees" type="Label" parent="HBoxContainers/HBoxContainer5/VBox3/TextureRect2/design"]
+self_modulate = Color(0.995397, 0.942816, 0.936396, 1)
+offset_left = -105.0
+offset_top = -64.0
+offset_right = 109.0
+offset_bottom = 50.0
+scale = Vector2(1, 1.6)
+pivot_offset = Vector2(107, 57)
+text = "Rs.299"
+label_settings = SubResource("LabelSettings_byy0b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BestValueTag" type="Sprite2D" parent="HBoxContainers/HBoxContainer5/VBox3/TextureRect2"]
+modulate = Color(1.1, 1.1, 1.1, 1)
+position = Vector2(250.923, 48.5298)
+scale = Vector2(1.92308, 1.47059)
+texture = ExtResource("39_ise1y")
+
+[node name="2xCoin" type="Sprite2D" parent="HBoxContainers/HBoxContainer5/VBox3/TextureRect2"]
+self_modulate = Color(0.894118, 0.894118, 0.894118, 1)
+position = Vector2(158.615, 80.0001)
+scale = Vector2(1.999, 1.5)
+texture = ExtResource("41_crmy5")
+
+[node name="OpenMore" type="TouchScreenButton" parent="HBoxContainers"]
+visible = false
+position = Vector2(66, 377)
+scale = Vector2(0.7, 0.6)
+texture_normal = ExtResource("36_uo6w1")
+texture_pressed = ExtResource("37_xnjiw")
+
+[node name="Label" type="Label" parent="HBoxContainers/OpenMore"]
+offset_left = 21.6667
+offset_top = 3.33337
+offset_right = 228.667
+offset_bottom = 39.3334
+scale = Vector2(1.35, 1.8)
+text = "More Coin Packs"
+label_settings = SubResource("LabelSettings_aufwg")
+
+[node name="StoreTop" type="Sprite2D" parent="."]
+modulate = Color(0.878431, 0.878431, 0.878431, 1)
+position = Vector2(180, 32)
+scale = Vector2(1.22, 1)
+texture = ExtResource("13_5gcrq")
+
+[node name="coins" parent="StoreTop" instance=ExtResource("14_6xjxw")]
+position = Vector2(112.29508, 1)
+scale = Vector2(0.6, 0.72)
+
+[node name="Label" type="Label" parent="StoreTop"]
+offset_left = -170.0
+offset_top = -51.0
+offset_right = 154.0
+offset_bottom = 37.0
+scale = Vector2(1, 1.22)
+text = "STORE"
+label_settings = SubResource("LabelSettings_arkar")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="settingsIcon" type="TouchScreenButton" parent="StoreTop"]
+material = SubResource("ShaderMaterial_4kius")
+position = Vector2(-142.623, -28.0656)
+scale = Vector2(0.505, 0.6)
+texture_normal = ExtResource("48_4w5a4")
+texture_pressed = ExtResource("49_nfi3y")
+
+[node name="settings" parent="." instance=ExtResource("15_0djot")]
+visible = false
+
+[node name="storeBelowNode" type="Node2D" parent="."]
+
+[node name="storeBelow" type="Sprite2D" parent="storeBelowNode"]
+modulate = Color(0.886262, 0.886261, 0.886262, 1)
+position = Vector2(182, 758)
+scale = Vector2(1.22, 1.22)
+texture = ExtResource("13_5gcrq")
+
+[node name="buttonHBox" type="Node2D" parent="storeBelowNode"]
+modulate = Color(0.826059, 0.826061, 0.826059, 1)
+material = SubResource("ShaderMaterial_pvvv8")
+position = Vector2(-31, -134)
+scale = Vector2(1.22, 1.22)
+
+[node name="theme" parent="storeBelowNode/buttonHBox" node_paths=PackedStringArray("prevSceneNode") instance=ExtResource("57_1n5oy")]
+modulate = Color(1.05782, 1.05782, 1.05782, 1)
+position = Vector2(77, 734)
+scale = Vector2(0.45, 0.45)
+scene = "res://scenes/selectFont.tscn"
+prevSceneNode = NodePath("../../..")
+idle_delay = 0.6
+modulate_diff = 0.0
+scale_diff = 0.0
+text = "THEME"
+
+[node name="home" parent="storeBelowNode/buttonHBox" node_paths=PackedStringArray("prevSceneNode") instance=ExtResource("57_1n5oy")]
+modulate = Color(1.03717, 1.03717, 1.03717, 1)
+position = Vector2(173.5, 734)
+scale = Vector2(0.45, 0.45)
+scene = "res://scenes/beforeGame.tscn"
+prevSceneNode = NodePath("../../..")
+modulate_diff = 0.0
+scale_diff = 0.0
+text = "HOME"
+
+[node name="stage" parent="storeBelowNode/buttonHBox" node_paths=PackedStringArray("prevSceneNode") instance=ExtResource("57_1n5oy")]
+modulate = Color(1.0674, 1.0674, 1.0674, 1)
+position = Vector2(269, 734)
+scale = Vector2(0.45, 0.45)
+scene = "res://scenes/selectLevel.tscn"
+prevSceneNode = NodePath("../../..")
+idle_delay = 0.6
+modulate_diff = 0.0
+scale_diff = 0.0
+text = "MODE"
+
+[node name="stageLocked" parent="storeBelowNode/buttonHBox" node_paths=PackedStringArray("prevSceneNode") instance=ExtResource("57_1n5oy")]
+visible = false
+modulate = Color(1.06432, 1.06432, 1.06432, 1)
+position = Vector2(269, 734)
+scale = Vector2(0.45, 0.45)
+prevSceneNode = NodePath("../../..")
+scaleMul = 1.0
+modulateMul = 1.0
+modulate_diff = 0.0
+scale_diff = 0.0
+
+[node name="WoodenLock" type="Sprite2D" parent="storeBelowNode/buttonHBox/stageLocked"]
+position = Vector2(-57.1753, -1.82153)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("55_k61ps")
+
+[node name="Label" type="Label" parent="storeBelowNode/buttonHBox/stageLocked"]
+offset_left = -73.0253
+offset_top = -40.2322
+offset_right = 126.975
+offset_bottom = 49.7678
+scale = Vector2(0.9, 1.034)
+pivot_offset = Vector2(100, 45)
+theme_override_font_sizes/font_size = 24
+text = "Lvl 13"
+label_settings = SubResource("LabelSettings_j0c53")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="gradient" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.12549)
+position = Vector2(180, 400)
+texture = ExtResource("56_005ot")
+
+[node name="coinsGenerator" type="Node2D" parent="."]
+
+[node name="iap_success" parent="." instance=ExtResource("59_kwlki")]
+visible = false
+
+[node name="iap_failure" type="Node2D" parent="."]
+visible = false
+
+[node name="panel" type="Sprite2D" parent="iap_failure"]
+modulate = Color(0.821789, 0.821789, 0.821789, 1)
+position = Vector2(180, 100)
+scale = Vector2(0.3, 0.12)
+texture = ExtResource("49_yhvk5")
+
+[node name="Label" type="Label" parent="iap_failure"]
+offset_left = 47.0
+offset_top = 69.0
+offset_right = 313.0
+offset_bottom = 132.0
+text = "PURCHASE FAILED"
+label_settings = SubResource("LabelSettings_6xqgt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="button_pressed" from="HBoxContainers/Control/design" to="." method="_on_no_ads_buy_pressed"]
+[connection signal="pressed" from="HBoxContainers/tools/toolArea/brownCircle" to="." method="_on_less_timer_pressed"]
+[connection signal="pressed" from="HBoxContainers/tools/toolArea/brownCircle2" to="." method="_on_more_timer_pressed"]
+[connection signal="button_pressed" from="HBoxContainers/tools/toolArea/design" to="." method="_on_buy_timer_pressed"]
+[connection signal="pressed" from="HBoxContainers/tools/toolArea2/brownCircle" to="." method="_on_less_unscrew_pressed"]
+[connection signal="pressed" from="HBoxContainers/tools/toolArea2/brownCircle2" to="." method="_on_more_unscrew_pressed"]
+[connection signal="button_pressed" from="HBoxContainers/tools/toolArea2/design" to="." method="_on_buy_unscrew_pressed"]
+[connection signal="pressed" from="HBoxContainers/tools/toolArea3/brownCircle" to="." method="_on_less_undo_pressed"]
+[connection signal="pressed" from="HBoxContainers/tools/toolArea3/brownCircle2" to="." method="_on_more_undo_pressed"]
+[connection signal="button_pressed" from="HBoxContainers/tools/toolArea3/design" to="." method="_on_buy_undo_pressed"]
+[connection signal="button_pressed" from="HBoxContainers/HBoxContainer/VBox2/TextureRect/design" to="." method="_on_100_purple_coin_pressed"]
+[connection signal="button_pressed" from="HBoxContainers/HBoxContainer/VBox2/TextureRect2/design" to="." method="_on_250_purple_coin_pressed"]
+[connection signal="button_pressed" from="HBoxContainers/HBoxContainer/VBox2/TextureRect3/design" to="." method="_on_500_purple_coin_pressed"]
+[connection signal="button_pressed" from="HBoxContainers/HBoxContainer/VBox2/TextureRect4/design" to="." method="_on_1000_purple_coin_pressed"]
+[connection signal="button_pressed" from="HBoxContainers/HBoxContainer/VBox3/TextureRect2/design" to="." method="_on_1000_gold_coin_pressed"]
+[connection signal="button_pressed" from="HBoxContainers/HBoxContainer/VBox3/TextureRect3/design" to="." method="_on_2000_gold_coin_pressed"]
+[connection signal="button_pressed" from="HBoxContainers/HBoxContainer/VBox3/TextureRect4/design" to="." method="_on_4000_gold_coin_pressed"]
+[connection signal="button_pressed" from="HBoxContainers/HBoxContainer/VBox3/TextureRect5/design" to="." method="_on_8000_gold_coin_pressed"]
+[connection signal="pressed" from="HBoxContainers/HBoxContainer4/VBox2/TextureRect/TouchScreenButton" to="." method="_unlock_all_levels_pressed"]
+[connection signal="pressed" from="HBoxContainers/HBoxContainer4/VBox3/TextureRect2/TouchScreenButton" to="." method="_unlock_all_fonts_pressed"]
+[connection signal="button_pressed" from="HBoxContainers/HBoxContainer5/VBox2/TextureRect/design" to="." method="_no_timer_pressed"]
+[connection signal="button_pressed" from="HBoxContainers/HBoxContainer5/VBox3/TextureRect2/design" to="." method="_double_coin_pressed"]
+[connection signal="pressed" from="HBoxContainers/OpenMore" to="." method="_on_open_more_pressed"]
+[connection signal="pressed" from="StoreTop/settingsIcon" to="." method="_on_settings_icon_pressed"]
+[connection signal="button_pressed" from="storeBelowNode/buttonHBox/stageLocked" to="." method="_on_stage_locked_pressed"]
+[connection signal="claimPressed" from="iap_success" to="." method="_on_iap_success_claim_pressed"]

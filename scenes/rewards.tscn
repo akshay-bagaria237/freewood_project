@@ -1,0 +1,228 @@
+[gd_scene load_steps=21 format=3 uid="uid://bo0ts8se3oowj"]
+
+[ext_resource type="Script" uid="uid://cnrue5gkm7m2p" path="res://scripts/rewards.gd" id="1_bw7ft"]
+[ext_resource type="Texture2D" uid="uid://c7fm6mvgb2snw" path="res://photos/noAdsBg.png" id="2_3q4eo"]
+[ext_resource type="Texture2D" uid="uid://18ev48cn4p82" path="res://photos/colourRects/red.png" id="3_aso6e"]
+[ext_resource type="Shader" uid="uid://dvedo71rr2vwi" path="res://shaders/shimmer.gdshader" id="4_e0axu"]
+[ext_resource type="Texture2D" uid="uid://bw04sjbc6325m" path="res://photos/screens/rewardsGlow.png" id="4_pv51p"]
+[ext_resource type="Texture2D" uid="uid://b8kss2e7d3ne4" path="res://photos/screens/adLogo.png" id="5_mdmxd"]
+[ext_resource type="PackedScene" uid="uid://bga26vr5s8klh" path="res://scenes/button.tscn" id="5_txjls"]
+[ext_resource type="FontFile" uid="uid://58a00s0st7ut" path="res://Baloo2-Medium.ttf" id="7_qaud6"]
+[ext_resource type="Texture2D" uid="uid://dq6p4ta2ftuxi" path="res://photos/betterToolFolder/removeScrew128.png" id="9_ibccm"]
+[ext_resource type="FontFile" uid="uid://bhnxla6o7q3sx" path="res://Baloo2-Bold.ttf" id="9_tcrft"]
+[ext_resource type="Script" uid="uid://ba6mhwdc1dxmx" path="res://addons/InappReviewPlugin/InappReview.gd" id="11_1mtxj"]
+[ext_resource type="Texture2D" uid="uid://du1d2odftu7uh" path="res://photos/betterToolFolder/toolNumArea.png" id="11_2bamg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yl3ds"]
+shader = ExtResource("4_e0axu")
+shader_parameter/speed = 1.0
+shader_parameter/direction = Vector2(1, 0)
+shader_parameter/width_factor = 0.5
+shader_parameter/shimmer_color = Color(1, 0.9, 0.6, 1)
+shader_parameter/intensity = 0.3
+shader_parameter/loop = true
+shader_parameter/active_time = 1.2
+shader_parameter/pause_time = 0.8
+shader_parameter/fade_ratio = 0.18
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ly15s"]
+blend_mode = 3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_51md0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_nduh4"]
+font_size = 32
+font_color = Color(1, 0.968907, 0.879589, 1)
+outline_size = 1
+outline_color = Color(0.440503, 0.347514, 0, 1)
+shadow_size = 2
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_nohcq"]
+font_size = 24
+font_color = Color(1, 0.968907, 0.879589, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lomue"]
+line_spacing = -24.0
+font = ExtResource("7_qaud6")
+font_size = 28
+font_color = Color(1, 0.921569, 0.698039, 1)
+outline_size = 1
+outline_color = Color(0.999998, 0.994955, 0.620217, 1)
+shadow_size = 6
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_w0y0t"]
+font = ExtResource("9_tcrft")
+font_size = 48
+font_color = Color(1, 0.984314, 0.698039, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ytl6q"]
+font_size = 28
+font_color = Color(0.368085, 0.157754, 0.0078502, 1)
+outline_size = 1
+outline_color = Color(0.341839, 0.134962, 0.0108094, 1)
+
+[node name="rewards" type="Node2D"]
+position = Vector2(180, 400)
+script = ExtResource("1_bw7ft")
+
+[node name="toolArea" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_yl3ds")
+position = Vector2(2, -32.65)
+scale = Vector2(1, 1.1)
+texture = ExtResource("2_3q4eo")
+
+[node name="RewardsGlow" type="Sprite2D" parent="toolArea"]
+visible = false
+show_behind_parent = true
+texture = ExtResource("4_pv51p")
+
+[node name="tone" type="ColorRect" parent="."]
+material = SubResource("CanvasItemMaterial_ly15s")
+offset_left = -360.0
+offset_top = -800.0
+offset_right = 360.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(1, 0.93, 0.84, 1)
+
+[node name="glow" type="ColorRect" parent="."]
+visible = false
+offset_right = 360.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="vignette" type="ColorRect" parent="."]
+visible = false
+offset_right = 360.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Label" type="Label" parent="."]
+material = SubResource("ShaderMaterial_51md0")
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = -104.0
+offset_top = -156.0
+offset_right = 110.0
+offset_bottom = -111.0
+text = "REWARDS"
+label_settings = SubResource("LabelSettings_nduh4")
+horizontal_alignment = 1
+
+[node name="exit" type="TouchScreenButton" parent="."]
+self_modulate = Color(0, 0, 0, 0.156863)
+position = Vector2(101, -162)
+scale = Vector2(0.08, 0.33)
+texture_normal = ExtResource("3_aso6e")
+
+[node name="Label" type="Label" parent="exit"]
+anchors_preset = -1
+anchor_left = -0.000976086
+anchor_top = -0.000473499
+anchor_right = 0.737305
+anchor_bottom = -0.000473499
+offset_left = 162.5
+offset_top = 6.06061
+offset_right = 217.5
+offset_bottom = 40.0606
+scale = Vector2(15, 3)
+text = "x"
+label_settings = SubResource("LabelSettings_nohcq")
+metadata/_edit_use_anchors_ = true
+
+[node name="buttonContainer" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -178.0
+offset_top = -433.0
+offset_right = -138.0
+offset_bottom = -393.0
+
+[node name="2xRewards" type="Node2D" parent="buttonContainer"]
+position = Vector2(178, 441)
+
+[node name="2xRewardButton" parent="buttonContainer/2xRewards" instance=ExtResource("5_txjls")]
+modulate = Color(1.2, 1.2, 1.2, 1)
+position = Vector2(-65, 39)
+scale = Vector2(0.5, 0.5)
+modulate_diff = 0.01
+scale_diff = 0.035
+
+[node name="AdLogo2" type="Sprite2D" parent="buttonContainer/2xRewards/2xRewardButton"]
+self_modulate = Color(0.114, 0.037, 0, 0.659)
+position = Vector2(-56.4765, 6.10352e-05)
+scale = Vector2(1.05893, 1.32367)
+texture = ExtResource("5_mdmxd")
+
+[node name="Label" type="Label" parent="buttonContainer/2xRewards/2xRewardButton/AdLogo2"]
+offset_left = -10.6667
+offset_top = -34.6665
+offset_right = 136.333
+offset_bottom = 47.3335
+scale = Vector2(1.25, 1)
+text = "GET
+TWICE"
+label_settings = SubResource("LabelSettings_lomue")
+horizontal_alignment = 1
+
+[node name="homeLabel" type="Label" parent="buttonContainer/2xRewards/2xRewardButton"]
+visible = false
+offset_left = -64.0
+offset_top = -40.0
+offset_right = 66.0
+offset_bottom = 38.0
+text = "HOME"
+label_settings = SubResource("LabelSettings_w0y0t")
+
+[node name="next" type="Node2D" parent="buttonContainer"]
+position = Vector2(178, 441)
+
+[node name="nextButton" parent="buttonContainer/next" instance=ExtResource("5_txjls")]
+modulate = Color(1.2, 1.2, 1.2, 1)
+position = Vector2(72, 39)
+scale = Vector2(0.5, 0.5)
+modulate_diff = 0.002
+scale_diff = 0.005
+text = "NEXT"
+
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2(-123, -289)
+scale = Vector2(1.1, 1.1)
+
+[node name="tool" type="Sprite2D" parent="Node2D"]
+modulate = Color(1.25, 1.25, 1.25, 1)
+position = Vector2(112.5, 217.083)
+texture = ExtResource("9_ibccm")
+
+[node name="White" type="Sprite2D" parent="Node2D"]
+visible = false
+position = Vector2(159.727, 173)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("11_2bamg")
+
+[node name="Label" type="Label" parent="Node2D/White"]
+offset_left = -5.25191
+offset_top = -13.6307
+offset_right = 5.74809
+offset_bottom = 12.3693
+scale = Vector2(0.7, 0.7)
+text = "2"
+label_settings = SubResource("LabelSettings_ytl6q")
+horizontal_alignment = 1
+
+[node name="InappReview" type="Node" parent="."]
+script = ExtResource("11_1mtxj")
+
+[connection signal="pressed" from="exit" to="." method="_on_exit_pressed"]
+[connection signal="button_pressed" from="buttonContainer/2xRewards/2xRewardButton" to="." method="_on_2x_reward_button_pressed"]
+[connection signal="button_pressed" from="buttonContainer/next/nextButton" to="." method="_on_next_button_pressed"]

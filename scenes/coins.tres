@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://r6yj0yhprhuv"]
+
+[ext_resource type="Shader" path="res://shaders/buttonTexture.gdshader" id="1_3vv2j"]
+
+[resource]
+shader = ExtResource("1_3vv2j")
+shader_parameter/a_min = null
+shader_parameter/factor = -0.25

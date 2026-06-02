@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dn5djnq2ollr"
+path="res://.godot/imported/sweet-game-over-sound-effect-230470 (1).mp3-91f60ac3c46c56d16366ce62040b4871.mp3str"
+
+[deps]
+
+source_file="res://soundsNew/sweet-game-over-sound-effect-230470 (1).mp3"
+dest_files=["res://.godot/imported/sweet-game-over-sound-effect-230470 (1).mp3-91f60ac3c46c56d16366ce62040b4871.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

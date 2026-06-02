@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bavlew2sf2ib2"]
+
+[ext_resource type="Shader" path="res://shaders/wood.gdshader" id="1_dnf77"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_dnf77")
+shader_parameter/holePos = null
+shader_parameter/holeDia = 10.0
+shader_parameter/borderDia = 0.0
+shader_parameter/scale = null

@@ -1,0 +1,69 @@
+[gd_scene load_steps=7 format=3 uid="uid://bga26vr5s8klh"]
+
+[ext_resource type="Script" uid="uid://bniv3mqusq7b4" path="res://scripts/button.gd" id="1_hn48e"]
+[ext_resource type="FontFile" uid="uid://bhnxla6o7q3sx" path="res://Baloo2-Bold.ttf" id="2_8d7wx"]
+[ext_resource type="Texture2D" uid="uid://c8puat8ruhggg" path="res://photos/betterButtons/betterbutton256.png" id="2_n41h0"]
+[ext_resource type="Texture2D" uid="uid://du1d2odftu7uh" path="res://photos/betterToolFolder/toolNumArea.png" id="4_3cprt"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jei8p"]
+resource_local_to_scene = true
+line_spacing = -16.0
+font = ExtResource("2_8d7wx")
+font_size = 48
+font_color = Color(1, 0.922315, 0.696624, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_cxg1c"]
+font = ExtResource("2_8d7wx")
+font_size = 48
+font_color = Color(0.368085, 0.157754, 0.0078502, 1)
+outline_color = Color(0.158091, 0.0470348, 0.00245479, 1)
+
+[node name="button" type="Node2D"]
+script = ExtResource("1_hn48e")
+
+[node name="buttonTexture" type="TextureButton" parent="."]
+offset_left = -120.0
+offset_top = -90.0
+offset_right = 120.0
+offset_bottom = 90.0
+pivot_offset = Vector2(120, 90)
+texture_normal = ExtResource("2_n41h0")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="buttonTexture"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 30.0
+offset_right = 220.0
+offset_bottom = 150.0
+scale = Vector2(1, 1.15)
+pivot_offset = Vector2(100, 60)
+theme_override_font_sizes/font_size = 24
+label_settings = SubResource("LabelSettings_jei8p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="urgent" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(0.364651, 0.536824, 0.212549, 1)
+position = Vector2(57.727, -51)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("4_3cprt")
+
+[node name="Label" type="Label" parent="urgent"]
+offset_left = -8.0
+offset_top = -18.0
+offset_right = 24.0
+offset_bottom = 60.0
+scale = Vector2(0.5, 0.5)
+text = "!"
+label_settings = SubResource("LabelSettings_cxg1c")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="button_down" from="buttonTexture" to="." method="_on_button_texture_button_down"]
+[connection signal="button_up" from="buttonTexture" to="." method="_on_button_texture_button_up"]
+[connection signal="pressed" from="buttonTexture" to="." method="_on_button_texture_pressed"]

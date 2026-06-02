@@ -1,0 +1,8 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://u170ri2a2g3w"]
+
+[ext_resource type="Texture2D" uid="uid://bpm28poubesgq" path="res://photos/betterButtons/button256.png" id="1_nlu7y"]
+
+[resource]
+texture = ExtResource("1_nlu7y")
+texture_margin_left = 100.0
+texture_margin_right = 100.0

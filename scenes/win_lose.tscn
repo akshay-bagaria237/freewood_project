@@ -1,0 +1,253 @@
+[gd_scene load_steps=21 format=3 uid="uid://h5d63xr1njno"]
+
+[ext_resource type="Shader" uid="uid://dvedo71rr2vwi" path="res://shaders/shimmer.gdshader" id="1_mou5q"]
+[ext_resource type="Texture2D" uid="uid://1qqdxxmmqvj3" path="res://photos/screens/won.png" id="1_suc3l"]
+[ext_resource type="Shader" uid="uid://cpyrllpoet12t" path="res://shaders/buttonTexture.gdshader" id="2_ab3lw"]
+[ext_resource type="Script" uid="uid://byubddkg1yr2x" path="res://scripts/win_lose.gd" id="2_nmxul"]
+[ext_resource type="Texture2D" uid="uid://18ev48cn4p82" path="res://photos/colourRects/red.png" id="3_2dq28"]
+[ext_resource type="Texture2D" uid="uid://b8kss2e7d3ne4" path="res://photos/screens/adLogo.png" id="5_un3fh"]
+[ext_resource type="Texture2D" uid="uid://d221d7wbthrxg" path="res://photos/coins/goldCoin.png" id="6_gnk1q"]
+[ext_resource type="PackedScene" uid="uid://bo0ts8se3oowj" path="res://scenes/rewards.tscn" id="8_a6oky"]
+[ext_resource type="PackedScene" uid="uid://bga26vr5s8klh" path="res://scenes/button.tscn" id="10_8f58w"]
+[ext_resource type="Texture2D" uid="uid://cvm42traq2t0v" path="res://photos/screens/freeChestSmall.png" id="10_wqda3"]
+[ext_resource type="PackedScene" uid="uid://c8pnm3q0ohu0l" path="res://scenes/coins.tscn" id="12_euwe2"]
+[ext_resource type="FontFile" uid="uid://58a00s0st7ut" path="res://Baloo2-Medium.ttf" id="12_nqkt4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ga05r"]
+shader = ExtResource("1_mou5q")
+shader_parameter/speed = 1.0
+shader_parameter/direction = Vector2(1, 0)
+shader_parameter/width_factor = 0.15
+shader_parameter/shimmer_color = Color(1, 0.9, 0.6, 1)
+shader_parameter/intensity = 0.4
+shader_parameter/loop = true
+shader_parameter/active_time = 1.2
+shader_parameter/pause_time = 1.0
+shader_parameter/fade_ratio = 0.18
+
+[sub_resource type="LabelSettings" id="LabelSettings_kovn0"]
+line_spacing = -22.0
+font = ExtResource("12_nqkt4")
+font_size = 28
+font_color = Color(1, 0.921569, 0.698039, 1)
+outline_size = 1
+outline_color = Color(1, 0.921569, 0.698039, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tamwj"]
+font = ExtResource("12_nqkt4")
+font_size = 40
+font_color = Color(0.999999, 0.988857, 0.762572, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 3)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t4lsf"]
+shader = ExtResource("2_ab3lw")
+shader_parameter/a_min = 0.99
+shader_parameter/factor = 0.3
+
+[sub_resource type="LabelSettings" id="LabelSettings_2ra4t"]
+font_size = 32
+font_color = Color(0.965446, 0.93466, 2.00224e-05, 1)
+outline_size = 1
+outline_color = Color(0.66531, 0.64339, 1.34766e-06, 1)
+shadow_size = 3
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+
+[sub_resource type="LabelSettings" id="LabelSettings_osjok"]
+line_spacing = -15.0
+font = ExtResource("12_nqkt4")
+font_size = 22
+font_color = Color(0.9999997, 0.9689067, 0.87958914, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wqda3"]
+line_spacing = -10.0
+font = ExtResource("12_nqkt4")
+font_size = 24
+font_color = Color(0.9999996, 0.9935407, 0.8418385, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_yeugr"]
+font_size = 24
+
+[node name="winLose" type="Sprite2D"]
+material = SubResource("ShaderMaterial_ga05r")
+position = Vector2(180, 370)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("1_suc3l")
+script = ExtResource("2_nmxul")
+
+[node name="forLose" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_top = -4.57764e-05
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="retry" parent="forLose" instance=ExtResource("10_8f58w")]
+modulate = Color(1.01923, 1.01923, 1.01923, 1)
+position = Vector2(-4.44458, 342.778)
+scale = Vector2(0.7, 0.7)
+scale_diff = 0.04
+text = "RETRY"
+
+[node name="home" parent="forLose" instance=ExtResource("10_8f58w")]
+modulate = Color(0.881937, 0.881937, 0.881936, 1)
+position = Vector2(-3.33348, 413.889)
+scale = Vector2(0.4, 0.4)
+scale_diff = 0.0
+text = "HOME"
+
+[node name="forWin" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 13.3333
+offset_right = 40.0
+offset_bottom = 53.3333
+
+[node name="2xRewards" type="Control" parent="forWin"]
+anchors_preset = 0
+offset_left = -180.00003
+offset_top = -143.33267
+offset_right = -140.00003
+offset_bottom = -103.33367
+
+[node name="button" parent="forWin/2xRewards" instance=ExtResource("10_8f58w")]
+modulate = Color(1.1, 1.1, 1.1, 1)
+position = Vector2(178.88902, 494.4444)
+scale = Vector2(0.8, 0.61)
+scale_diff = 0.04
+
+[node name="AdLogo" type="Sprite2D" parent="forWin/2xRewards/button"]
+self_modulate = Color(0, 0, 0, 0.697)
+position = Vector2(-54.2327, 1.43848)
+scale = Vector2(1, 1.6)
+texture = ExtResource("5_un3fh")
+
+[node name="Label" type="Label" parent="forWin/2xRewards/button/AdLogo"]
+offset_left = -10.2778
+offset_top = -42.3012
+offset_right = 136.722
+offset_bottom = 39.6988
+scale = Vector2(1.25, 1)
+text = "GET
+TWICE"
+label_settings = SubResource("LabelSettings_kovn0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="home" type="Label" parent="forWin/2xRewards/button"]
+visible = false
+offset_left = -100.926
+offset_top = -54.1666
+offset_right = 71.0739
+offset_bottom = 10.8334
+scale = Vector2(1.2, 1.6)
+text = "HOME"
+label_settings = SubResource("LabelSettings_tamwj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="coin" type="Sprite2D" parent="forWin"]
+modulate = Color(0.886262, 0.886261, 0.886262, 1)
+position = Vector2(-30.666702, 286.55585)
+scale = Vector2(1, 1.1)
+texture = ExtResource("6_gnk1q")
+
+[node name="Label" type="Label" parent="forWin/coin"]
+material = SubResource("ShaderMaterial_t4lsf")
+offset_left = 21.1111
+offset_top = -22.7083
+offset_right = 75.1111
+offset_bottom = 22.2917
+text = "x20"
+label_settings = SubResource("LabelSettings_2ra4t")
+horizontal_alignment = 1
+
+[node name="nextNode" type="Control" parent="forWin"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="button" parent="forWin/nextNode" instance=ExtResource("10_8f58w")]
+modulate = Color(1.01923, 1.01923, 1.01923, 1)
+position = Vector2(0, 420.5553)
+scale = Vector2(0.45, 0.45)
+scale_diff = 0.01
+text = "NEXT"
+
+[node name="coinContainer" parent="forWin" instance=ExtResource("12_euwe2")]
+position = Vector2(148.8889, -378.88885)
+
+[node name="coinsGenerator" type="Node2D" parent="forWin"]
+
+[node name="extraButton" type="TouchScreenButton" parent="forWin"]
+visible = false
+position = Vector2(144.4444, 217.77795)
+scale = Vector2(0.85, 0.85)
+texture_normal = ExtResource("10_wqda3")
+
+[node name="Label" type="Label" parent="forWin/extraButton"]
+offset_left = -28.0
+offset_top = 50.64
+offset_right = 90.51849
+offset_bottom = 113.64
+text = "REWARDS"
+label_settings = SubResource("LabelSettings_osjok")
+horizontal_alignment = 1
+
+[node name="motivationText" type="Label" parent="forWin"]
+layout_mode = 0
+offset_left = -196.66666
+offset_top = 224.44449
+offset_right = 204.44449
+offset_bottom = 267.4445
+text = "Unlock SPLIT PLAY : (5/12)"
+label_settings = SubResource("LabelSettings_wqda3")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="exit" type="TouchScreenButton" parent="."]
+self_modulate = Color(0.215573, 0.46773, 0.499041, 0.388235)
+position = Vector2(-194.445, -405.556)
+scale = Vector2(0.08, 0.33)
+texture_normal = ExtResource("3_2dq28")
+
+[node name="Label" type="Label" parent="exit"]
+offset_left = 159.722
+offset_top = 5.38723
+offset_right = 214.722
+offset_bottom = 39.3872
+scale = Vector2(15, 3)
+text = "x
+"
+label_settings = SubResource("LabelSettings_yeugr")
+metadata/_edit_use_anchors_ = true
+
+[node name="rewards" parent="." instance=ExtResource("8_a6oky")]
+visible = false
+position = Vector2(0, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+visible = false
+top_level = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_force_pass_scroll_events = false
+color = Color(0.3, 0.1, 0.01, 0.35)
+
+[connection signal="button_pressed" from="forLose/retry" to="." method="_on_retry_pressed"]
+[connection signal="button_pressed" from="forLose/home" to="." method="_on_home_pressed"]
+[connection signal="button_pressed" from="forWin/2xRewards/button" to="." method="_on_see_ad_pressed"]
+[connection signal="button_pressed" from="forWin/nextNode/button" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="forWin/extraButton" to="." method="_on_extra_button_pressed"]
+[connection signal="pressed" from="exit" to="." method="_on_exit_pressed"]

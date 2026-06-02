@@ -1,0 +1,120 @@
+[gd_scene load_steps=17 format=3 uid="uid://cj5k8o0f42q7"]
+
+[ext_resource type="AudioStream" uid="uid://dp65nadfkw6lf" path="res://sounds/bird-sound-370342.mp3" id="2_06fc1"]
+[ext_resource type="AudioStream" uid="uid://cq113slctm6k4" path="res://sounds/twoClick.mp3" id="3_bbnwd"]
+[ext_resource type="AudioStream" uid="uid://bm5d7hmxbcbyj" path="res://sounds/8-bit-game-over-sound-effect-331435.mp3" id="4_qxub6"]
+[ext_resource type="AudioStream" uid="uid://bp5ouu48wh3jc" path="res://soundsNew/piglevelwin2mp3-14800.mp3" id="5_gmi7o"]
+[ext_resource type="AudioStream" uid="uid://casycgxwofh4i" path="res://sounds/collect-points-190037.mp3" id="6_e5jaa"]
+[ext_resource type="AudioStream" uid="uid://nepin3eoab54" path="res://sounds/winner-bell-game-show-91932.mp3" id="7_0l73v"]
+[ext_resource type="AudioStream" uid="uid://ditrngq4l0848" path="res://sounds/air-impact-driver-233404.mp3" id="8_xy2og"]
+[ext_resource type="AudioStream" uid="uid://dinhgtgcbmamn" path="res://sounds/doorhit-98828.mp3" id="9_o5nsq"]
+[ext_resource type="AudioStream" uid="uid://c1djppcgcs8go" path="res://soundsNew/in-game-level-uptype-2-230567 (1).mp3" id="10_vna46"]
+[ext_resource type="AudioStream" uid="uid://cj1er3eenswo4" path="res://soundsNew/game-bonus-144751.mp3" id="10_wor1x"]
+[ext_resource type="AudioStream" uid="uid://7xwylq2p5rgf" path="res://soundsNew/game-music-loop-7-145285 (1).mp3" id="11_dgpga"]
+[ext_resource type="AudioStream" uid="uid://ci687pf550ewa" path="res://sounds/bubble-pop-05-323639.mp3" id="13_f5vq1"]
+[ext_resource type="AudioStream" uid="uid://opa2v677rxse" path="res://sounds/slow-cinematic-clock-ticking-357979.mp3" id="14_s2tkr"]
+[ext_resource type="AudioStream" uid="uid://darb0y3miuaip" path="res://sounds/secondClick.mp3" id="15_akjnq"]
+[ext_resource type="AudioStream" uid="uid://cmahmgb5ak1bd" path="res://sounds/invalidSound.mp3" id="15_shlrl"]
+[ext_resource type="AudioStream" uid="uid://bptn1csf4qcj0" path="res://sounds/something_done.mp3" id="16_ptads"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="backgroundMusic" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("11_dgpga")
+volume_db = 12.0
+autoplay = true
+bus = &"SFX warm"
+parameters/looping = true
+
+[node name="birds" type="AudioStreamPlayer2D" parent="."]
+scale = Vector2(0.4, 0.407407)
+stream = ExtResource("2_06fc1")
+volume_db = 2.0
+bus = &"SFX warm"
+parameters/looping = false
+
+[node name="buttonClick" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(0, -2)
+stream = ExtResource("3_bbnwd")
+volume_db = 12.0
+
+[node name="lostSound" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(0, -2)
+stream = ExtResource("4_qxub6")
+volume_db = -6.0
+
+[node name="winSound" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(0, -2)
+stream = ExtResource("5_gmi7o")
+volume_db = 8.0
+bus = &"SFX warm"
+
+[node name="unlockSmall" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(0, -2)
+stream = ExtResource("6_e5jaa")
+volume_db = 14.0
+bus = &"SFX warm"
+
+[node name="timeEndSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_0l73v")
+volume_db = 18.0
+bus = &"SFX warm"
+
+[node name="screwSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_xy2og")
+volume_db = -18.0
+pitch_scale = 0.8
+
+[node name="removeScrew" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_o5nsq")
+volume_db = -8.0
+pitch_scale = 4.0
+
+[node name="woodFallSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_vna46")
+volume_db = -12.0
+pitch_scale = 0.9
+
+[node name="afterReceivingSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_wor1x")
+volume_db = 8.0
+
+[node name="gameBGmusic" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("11_dgpga")
+volume_db = 8.0
+bus = &"SFX warm"
+parameters/looping = true
+
+[node name="popSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("13_f5vq1")
+volume_db = -10.0
+pitch_scale = 1.3
+
+[node name="clockTick" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("14_s2tkr")
+volume_db = -4.0
+pitch_scale = 0.9
+
+[node name="invalid" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("15_shlrl")
+volume_db = 24.0
+bus = &"SFX warm"
+
+[node name="screwTap" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("15_akjnq")
+volume_db = 10.0
+pitch_scale = 0.5
+
+[node name="bubbleClick" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(0, -2)
+stream = ExtResource("15_akjnq")
+volume_db = 16.0
+
+[node name="unlockBig" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_vna46")
+volume_db = -10.0
+
+[node name="somethingDone" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("16_ptads")
+volume_db = 6.0
+bus = &"SFX warm"

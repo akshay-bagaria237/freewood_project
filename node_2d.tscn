@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://b1dwqayjcq8u6"]
+
+[ext_resource type="Texture2D" uid="uid://cxppnrlfwvr4o" path="res://photos/screwHoles/screw.png" id="1_x5p0p"]
+[ext_resource type="PackedScene" uid="uid://ba3qd7t8wsxii" path="res://scenes/wood.tscn" id="2_wh4ot"]
+[ext_resource type="PackedScene" uid="uid://dcno57hvjcfoc" path="res://scenes/screw.tscn" id="3_bfotb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tcxrk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5e8dc"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="RigidBody2D" type="RigidBody2D" parent="."]
+position = Vector2(150, 255)
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D"]
+texture = ExtResource("1_x5p0p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D"]
+shape = SubResource("CircleShape2D_tcxrk")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(153, 341)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+texture = ExtResource("1_x5p0p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("CircleShape2D_5e8dc")
+
+[node name="wood" parent="." instance=ExtResource("2_wh4ot")]
+position = Vector2(167, 195)
+
+[node name="screw" parent="." instance=ExtResource("3_bfotb")]
+position = Vector2(147, 299)

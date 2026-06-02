@@ -1,0 +1,177 @@
+[gd_scene load_steps=13 format=3 uid="uid://5x3d88buhlvd"]
+
+[ext_resource type="Script" uid="uid://kju6kly5a3am" path="res://unlock.gd" id="1_04ux4"]
+[ext_resource type="Texture2D" uid="uid://cm1icn1e8rev3" path="res://photos/screens/settingsUnlockPanels.png" id="2_vvbow"]
+[ext_resource type="Texture2D" uid="uid://by8i1x4dpdxfm" path="res://photos/screens/xBG.png" id="4_17jar"]
+[ext_resource type="FontFile" uid="uid://58a00s0st7ut" path="res://Baloo2-Medium.ttf" id="5_r5enj"]
+[ext_resource type="PackedScene" uid="uid://bga26vr5s8klh" path="res://scenes/button.tscn" id="6_2sg7j"]
+[ext_resource type="Texture2D" uid="uid://teb1kcioq7s6" path="res://photos/themeSelectPhotos/christmasSelect.png" id="7_7fimt"]
+[ext_resource type="Texture2D" uid="uid://d221d7wbthrxg" path="res://photos/coins/goldCoin.png" id="8_vewkx"]
+[ext_resource type="Texture2D" uid="uid://cojtpgmy86vsu" path="res://photos/fontPhotos/shadow.png" id="9_j636o"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_uh3gq"]
+resource_local_to_scene = true
+font = ExtResource("5_r5enj")
+font_size = 36
+font_color = Color(1, 0.921569, 0.698039, 1)
+outline_size = 2
+outline_color = Color(1, 0.921569, 0.698039, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ucc1y"]
+font_size = 24
+font_color = Color(1, 0.973434, 0.896984, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ks4ep"]
+line_spacing = -24.0
+font = ExtResource("5_r5enj")
+font_size = 34
+font_color = Color(1, 0.921569, 0.698039, 1)
+outline_size = 1
+outline_color = Color(1, 0.921569, 0.698039, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_g7o5j"]
+font = ExtResource("5_r5enj")
+font_size = 36
+font_color = Color(1, 0.921569, 0.698039, 1)
+outline_size = 1
+outline_color = Color(1, 0.921569, 0.698039, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 3)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_04ux4")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+self_modulate = Color(1, 1, 1, 0.745098)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 360.0
+offset_bottom = 800.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0941176, 0.0941176, 0.0941176, 0.901961)
+
+[node name="unlockArea" type="Sprite2D" parent="."]
+self_modulate = Color(0.920995, 0.920995, 0.920995, 1)
+position = Vector2(179, 396)
+scale = Vector2(0.75, 1.9)
+texture = ExtResource("2_vvbow")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = 56.0
+offset_top = 154.0
+offset_right = 307.0
+offset_bottom = 226.0
+text = "WINTER"
+label_settings = SubResource("LabelSettings_uh3gq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="exit" type="TouchScreenButton" parent="."]
+self_modulate = Color(0.022, 0.004, 0, 0.27)
+position = Vector2(264, 161)
+scale = Vector2(0.33, 0.33)
+texture_normal = ExtResource("4_17jar")
+
+[node name="Label" type="Label" parent="exit"]
+offset_left = 38.2424
+offset_top = 6.24237
+offset_right = 106.242
+offset_bottom = 40.2424
+scale = Vector2(4, 3)
+text = "9999"
+label_settings = SubResource("LabelSettings_ucc1y")
+metadata/_edit_use_anchors_ = true
+
+[node name="moreCoins" type="Control" parent="."]
+anchors_preset = 0
+offset_left = -6.0
+offset_top = 97.0
+offset_right = 34.0
+offset_bottom = 137.0
+
+[node name="button" parent="moreCoins" instance=ExtResource("6_2sg7j")]
+modulate = Color(1.01923, 1.01923, 1.01923, 1)
+position = Vector2(180, 480)
+scale = Vector2(0.75, 0.55)
+scale_diff = 0.04
+
+[node name="Label" type="Label" parent="moreCoins/button"]
+anchors_preset = -1
+anchor_left = -1.275
+anchor_top = 0.1
+anchor_right = 0.075
+anchor_bottom = 0.475
+offset_left = -65.3333
+offset_top = -52.8181
+offset_right = 68.6667
+offset_bottom = 41.1819
+scale = Vector2(1, 1.4)
+pivot_offset = Vector2(67, 32)
+text = "GET
+COINS"
+label_settings = SubResource("LabelSettings_ks4ep")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="unlockScreen" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_left = -6.0
+offset_top = 97.0
+offset_right = 34.0
+offset_bottom = 137.0
+
+[node name="button" parent="unlockScreen" instance=ExtResource("6_2sg7j")]
+modulate = Color(1.01923, 1.01923, 1.01923, 1)
+position = Vector2(180, 477)
+scale = Vector2(0.75, 0.55)
+scale_diff = 0.04
+
+[node name="coin" type="Sprite2D" parent="unlockScreen/button"]
+position = Vector2(-54.6667, -3.63635)
+scale = Vector2(1.33333, 1.81818)
+texture = ExtResource("8_vewkx")
+
+[node name="Label" type="Label" parent="unlockScreen/button/coin"]
+offset_left = 24.0
+offset_top = -29.0
+offset_right = 104.0
+offset_bottom = 29.0
+text = "9999"
+label_settings = SubResource("LabelSettings_g7o5j")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="sprite" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 89.0
+offset_top = 211.0
+offset_right = 269.0
+offset_bottom = 523.0
+texture = ExtResource("7_7fimt")
+expand_mode = 1
+
+[node name="Shadow" type="Sprite2D" parent="sprite"]
+position = Vector2(91, 157)
+scale = Vector2(0.5, 0.39)
+texture = ExtResource("9_j636o")
+
+[connection signal="pressed" from="exit" to="." method="_on_exit_pressed"]
+[connection signal="button_pressed" from="unlockScreen/button" to="." method="_on_coin_pressed"]

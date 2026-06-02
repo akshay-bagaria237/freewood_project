@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://beh2i77fc6vqw"]
+
+[ext_resource type="Texture2D" uid="uid://difexves27v24" path="res://photos/playingArea.png" id="1_c60f7"]
+[ext_resource type="Texture2D" uid="uid://ldm65dudy0kb" path="res://photos/1x5.png" id="3_cm7gd"]
+[ext_resource type="PackedScene" uid="uid://ba3qd7t8wsxii" path="res://scenes/wood.tscn" id="3_orgxu"]
+[ext_resource type="Texture2D" uid="uid://ciutby1vfa1a" path="res://photos/1x2.png" id="4_ctbpm"]
+[ext_resource type="Texture2D" uid="uid://cdqajlso4rxjn" path="res://photos/whiteHole.png" id="5_tivb8"]
+[ext_resource type="PackedScene" uid="uid://dcno57hvjcfoc" path="res://scenes/screw.tscn" id="6_hynmw"]
+
+[node name="GameArea" type="Node2D"]
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+
+[node name="PlayingArea2" type="Sprite2D" parent="."]
+position = Vector2(172, 328)
+texture = ExtResource("1_c60f7")
+
+[node name="1x8" type="Sprite2D" parent="PlayingArea2"]
+position = Vector2(-128, -10)
+
+[node name="1x5" type="Sprite2D" parent="PlayingArea2"]
+position = Vector2(-45, -31)
+texture = ExtResource("3_cm7gd")
+
+[node name="1x2" type="Sprite2D" parent="PlayingArea2"]
+position = Vector2(20, -116)
+texture = ExtResource("4_ctbpm")
+
+[node name="WhiteHole2" type="Sprite2D" parent="."]
+position = Vector2(310, 517)
+texture = ExtResource("5_tivb8")
+
+[node name="WhiteHole" type="Sprite2D" parent="."]
+position = Vector2(30, 517)
+texture = ExtResource("5_tivb8")
+
+[node name="wood" parent="." instance=ExtResource("3_orgxu")]
+position = Vector2(68, 6)
+rotation = 0.785398
+
+[node name="wood2" parent="." instance=ExtResource("3_orgxu")]
+position = Vector2(269, 456)
+
+[node name="Node2D" parent="." instance=ExtResource("6_hynmw")]
+position = Vector2(270, 410)
+
+[node name="Node2D2" parent="." instance=ExtResource("6_hynmw")]
+position = Vector2(267, 452)

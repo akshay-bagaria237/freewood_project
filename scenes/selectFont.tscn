@@ -1,0 +1,702 @@
+[gd_scene load_steps=26 format=3 uid="uid://mwsn1ypcpelo"]
+
+[ext_resource type="Script" uid="uid://cdt2rxbodiv78" path="res://scripts/select_font.gd" id="1_wqdrs"]
+[ext_resource type="Texture2D" uid="uid://ca1elgur8cm0" path="res://photos/betterBackgrounds/darkBlur.png" id="2_38nnh"]
+[ext_resource type="Texture2D" uid="uid://d221d7wbthrxg" path="res://photos/coins/goldCoin.png" id="3_r7f28"]
+[ext_resource type="Texture2D" uid="uid://ir47vyxsw56o" path="res://photos/themeSelectPhotos/forestSelect.png" id="3_se804"]
+[ext_resource type="Texture2D" uid="uid://bh0xpu1g13g4p" path="res://photos/screens/lock64.png" id="4_pbc3x"]
+[ext_resource type="Texture2D" uid="uid://cojtpgmy86vsu" path="res://photos/fontPhotos/shadow.png" id="6_mxkvc"]
+[ext_resource type="FontFile" uid="uid://58a00s0st7ut" path="res://Baloo2-Medium.ttf" id="7_oqilo"]
+[ext_resource type="Texture2D" uid="uid://ck5ur6jdw2pof" path="res://photos/themeSelectPhotos/nightSelect.png" id="8_my7d4"]
+[ext_resource type="Texture2D" uid="uid://teb1kcioq7s6" path="res://photos/themeSelectPhotos/christmasSelect.png" id="9_ds1lj"]
+[ext_resource type="PackedScene" uid="uid://c8pnm3q0ohu0l" path="res://scenes/coins.tscn" id="10_g0txg"]
+[ext_resource type="Texture2D" uid="uid://p3ioqa8fjhbl" path="res://photos/themeSelectPhotos/springSelect.png" id="10_iiq1b"]
+[ext_resource type="Texture2D" uid="uid://bpd3b78eaiqaw" path="res://photos/themeSelectPhotos/rainSelect.png" id="11_lp4gb"]
+[ext_resource type="Texture2D" uid="uid://cuqnivq8tibpt" path="res://photos/themeSelectPhotos/autumnSelect.png" id="12_ufglq"]
+[ext_resource type="PackedScene" uid="uid://5x3d88buhlvd" path="res://unlock.tscn" id="13_d8i5n"]
+[ext_resource type="Texture2D" uid="uid://c6jn7ypi13v4l" path="res://photos/themeSelectPhotos/halloweenSelect.png" id="13_yws7s"]
+[ext_resource type="Texture2D" uid="uid://b75k15gkouj1t" path="res://photos/themeSelectPhotos/palaceSelect.png" id="14_baygb"]
+[ext_resource type="Shader" uid="uid://m16j2rau4hh4" path="res://shaders/removeBlack.gdshader" id="15_1jhxr"]
+[ext_resource type="PackedScene" uid="uid://bga26vr5s8klh" path="res://scenes/button.tscn" id="16_e0t8h"]
+[ext_resource type="Texture2D" uid="uid://bkrxjxf7m25k7" path="res://photos/screens/woodenLock.png" id="19_2cm7k"]
+[ext_resource type="FontFile" uid="uid://bhnxla6o7q3sx" path="res://Baloo2-Bold.ttf" id="20_l807v"]
+
+[sub_resource type="GDScript" id="GDScript_c4bp7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_l6fxj"]
+font_size = 32
+font_color = Color(1, 0.99365, 0.840885, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wt554"]
+font = ExtResource("7_oqilo")
+font_size = 64
+font_color = Color(0.929412, 0.882353, 0.780392, 1)
+shadow_size = 8
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(2, 5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_88goe"]
+shader = ExtResource("15_1jhxr")
+
+[sub_resource type="LabelSettings" id="LabelSettings_6nrdi"]
+line_spacing = -20.0
+font = ExtResource("20_l807v")
+font_size = 48
+font_color = Color(1, 0.964522, 0.86072, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 3)
+
+[node name="selectFont" type="Node2D"]
+script = ExtResource("1_wqdrs")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2"]
+self_modulate = Color(1, 1, 1, 0.34902)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.00367116, 0.00351717, 0.00311951, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer2"]
+modulate = Color(0.699653, 0.699653, 0.699653, 0.298039)
+position = Vector2(180, 400)
+scale = Vector2(0.4, 0.8)
+texture = ExtResource("2_38nnh")
+
+[node name="choices" type="Node2D" parent="CanvasLayer2"]
+script = SubResource("GDScript_c4bp7")
+
+[node name="levelPhotoHBox" type="Control" parent="CanvasLayer2/choices"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 90.0
+offset_top = 180.0
+offset_right = 4047.0
+offset_bottom = 983.0
+scale = Vector2(0.5, 0.5)
+
+[node name="TextureRect" type="Control" parent="CanvasLayer2/choices/levelPhotoHBox"]
+self_modulate = Color(0.716296, 0.716296, 0.716296, 1)
+anchors_preset = 0
+offset_right = 359.0
+offset_bottom = 800.0
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect"]
+layout_mode = 0
+offset_top = 118.0
+offset_right = 720.0
+offset_bottom = 1366.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_se804")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect"]
+self_modulate = Color(1, 1, 1, 0.34902)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.695938
+anchor_right = 1.0
+anchor_bottom = 1.76719
+offset_top = 32.0
+offset_right = 1.0
+offset_bottom = -781.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.00367116, 0.00351717, 0.00311951, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="coin" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect"]
+modulate = Color(0.811765, 0.811765, 0.811765, 1)
+position = Vector2(137.5, 612)
+texture = ExtResource("3_r7f28")
+
+[node name="Label" type="Label" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect/coin"]
+offset_left = 9.0
+offset_top = -23.0
+offset_right = 89.0
+offset_bottom = 22.0
+text = "0"
+label_settings = SubResource("LabelSettings_l6fxj")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Lock" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect"]
+position = Vector2(316.25, 607.5)
+texture = ExtResource("4_pbc3x")
+
+[node name="Shadow" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect"]
+position = Vector2(180, 432)
+scale = Vector2(1, 0.78)
+texture = ExtResource("6_mxkvc")
+
+[node name="name" type="Label" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect"]
+layout_mode = 0
+offset_top = 20.0
+offset_right = 358.0
+offset_bottom = 123.0
+text = "FOREST"
+label_settings = SubResource("LabelSettings_wt554")
+horizontal_alignment = 1
+
+[node name="TextureRect2" type="Control" parent="CanvasLayer2/choices/levelPhotoHBox"]
+self_modulate = Color(0.716296, 0.716296, 0.716296, 1)
+anchors_preset = 0
+offset_left = 450.0
+offset_right = 809.0
+offset_bottom = 800.0
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect2"]
+layout_mode = 0
+offset_top = 118.0
+offset_right = 720.0
+offset_bottom = 1366.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_my7d4")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect2"]
+self_modulate = Color(1, 1, 1, 0.34902)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.695938
+anchor_right = 1.0
+anchor_bottom = 1.76719
+offset_top = 32.0
+offset_right = 1.0
+offset_bottom = -781.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.00367116, 0.00351717, 0.00311951, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="coin" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect2"]
+modulate = Color(0.811765, 0.811765, 0.811765, 1)
+position = Vector2(137.5, 612)
+texture = ExtResource("3_r7f28")
+
+[node name="Label" type="Label" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect2/coin"]
+offset_left = 9.0
+offset_top = -23.0
+offset_right = 89.0
+offset_bottom = 22.0
+text = "200"
+label_settings = SubResource("LabelSettings_l6fxj")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Lock" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect2"]
+position = Vector2(316.25, 607.5)
+texture = ExtResource("4_pbc3x")
+
+[node name="Shadow" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect2"]
+position = Vector2(180, 432)
+scale = Vector2(1, 0.78)
+texture = ExtResource("6_mxkvc")
+
+[node name="name" type="Label" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect2"]
+layout_mode = 0
+offset_top = 20.0
+offset_right = 358.0
+offset_bottom = 123.0
+text = "NIGHT"
+label_settings = SubResource("LabelSettings_wt554")
+horizontal_alignment = 1
+
+[node name="TextureRect3" type="Control" parent="CanvasLayer2/choices/levelPhotoHBox"]
+self_modulate = Color(0.716296, 0.716296, 0.716296, 1)
+anchors_preset = 0
+offset_left = 900.0
+offset_right = 1259.0
+offset_bottom = 800.0
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect3"]
+layout_mode = 0
+offset_top = 118.0
+offset_right = 720.0
+offset_bottom = 1366.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_ufglq")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect3"]
+self_modulate = Color(1, 1, 1, 0.34902)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.695938
+anchor_right = 1.0
+anchor_bottom = 1.76719
+offset_top = 32.0
+offset_right = 1.0
+offset_bottom = -781.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.00367116, 0.00351717, 0.00311951, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="coin" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect3"]
+modulate = Color(0.811765, 0.811765, 0.811765, 1)
+position = Vector2(137.5, 612)
+texture = ExtResource("3_r7f28")
+
+[node name="Label" type="Label" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect3/coin"]
+offset_left = 11.0
+offset_top = -23.0
+offset_right = 91.0
+offset_bottom = 22.0
+text = "500"
+label_settings = SubResource("LabelSettings_l6fxj")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Lock" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect3"]
+position = Vector2(316.25, 607.5)
+texture = ExtResource("4_pbc3x")
+
+[node name="Shadow" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect3"]
+position = Vector2(180, 432)
+scale = Vector2(1, 0.78)
+texture = ExtResource("6_mxkvc")
+
+[node name="name" type="Label" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect3"]
+layout_mode = 0
+offset_top = 20.0
+offset_right = 358.0
+offset_bottom = 123.0
+text = "AUTUMN"
+label_settings = SubResource("LabelSettings_wt554")
+horizontal_alignment = 1
+
+[node name="TextureRect4" type="Control" parent="CanvasLayer2/choices/levelPhotoHBox"]
+self_modulate = Color(0.716296, 0.716296, 0.716296, 1)
+anchors_preset = 0
+offset_left = 1350.0
+offset_right = 1709.0
+offset_bottom = 800.0
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect4"]
+layout_mode = 0
+offset_top = 118.0
+offset_right = 720.0
+offset_bottom = 1366.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("9_ds1lj")
+expand_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect4"]
+self_modulate = Color(1, 1, 1, 0.34902)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.695938
+anchor_right = 1.0
+anchor_bottom = 1.76719
+offset_top = 32.0
+offset_right = 1.0
+offset_bottom = -781.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.00367116, 0.00351717, 0.00311951, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="coin" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect4"]
+modulate = Color(0.811765, 0.811765, 0.811765, 1)
+position = Vector2(137.5, 612)
+texture = ExtResource("3_r7f28")
+
+[node name="Label" type="Label" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect4/coin"]
+offset_left = 17.0
+offset_top = -23.0
+offset_right = 97.0
+offset_bottom = 22.0
+text = "800"
+label_settings = SubResource("LabelSettings_l6fxj")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Lock" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect4"]
+position = Vector2(316.25, 607.5)
+texture = ExtResource("4_pbc3x")
+
+[node name="Shadow" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect4"]
+position = Vector2(180, 432)
+scale = Vector2(1, 0.78)
+texture = ExtResource("6_mxkvc")
+
+[node name="name" type="Label" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect4"]
+layout_mode = 0
+offset_top = 20.0
+offset_right = 358.0
+offset_bottom = 123.0
+text = "WINTER"
+label_settings = SubResource("LabelSettings_wt554")
+horizontal_alignment = 1
+
+[node name="TextureRect5" type="Control" parent="CanvasLayer2/choices/levelPhotoHBox"]
+self_modulate = Color(0.716296, 0.716296, 0.716296, 1)
+anchors_preset = 0
+offset_left = 1800.0
+offset_right = 2159.0
+offset_bottom = 800.0
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect5"]
+layout_mode = 0
+offset_top = 118.0
+offset_right = 720.0
+offset_bottom = 1366.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("11_lp4gb")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect5"]
+self_modulate = Color(1, 1, 1, 0.34902)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.695938
+anchor_right = 1.0
+anchor_bottom = 1.76719
+offset_top = 32.0
+offset_right = 1.0
+offset_bottom = -781.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.00367116, 0.00351717, 0.00311951, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="coin" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect5"]
+modulate = Color(0.811765, 0.811765, 0.811765, 1)
+position = Vector2(137.5, 612)
+texture = ExtResource("3_r7f28")
+
+[node name="Label" type="Label" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect5/coin"]
+offset_left = 17.0
+offset_top = -23.0
+offset_right = 97.0
+offset_bottom = 22.0
+text = "1200"
+label_settings = SubResource("LabelSettings_l6fxj")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Lock" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect5"]
+position = Vector2(316.25, 607.5)
+texture = ExtResource("4_pbc3x")
+
+[node name="Shadow" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect5"]
+position = Vector2(180, 432)
+scale = Vector2(1, 0.78)
+texture = ExtResource("6_mxkvc")
+
+[node name="name" type="Label" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect5"]
+layout_mode = 0
+offset_top = 20.0
+offset_right = 358.0
+offset_bottom = 123.0
+text = "RAIN"
+label_settings = SubResource("LabelSettings_wt554")
+horizontal_alignment = 1
+
+[node name="TextureRect6" type="Control" parent="CanvasLayer2/choices/levelPhotoHBox"]
+self_modulate = Color(0.716296, 0.716296, 0.716296, 1)
+anchors_preset = 0
+offset_left = 2250.0
+offset_right = 2609.0
+offset_bottom = 800.0
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect6"]
+layout_mode = 0
+offset_top = 118.0
+offset_right = 720.0
+offset_bottom = 1366.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_iiq1b")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect6"]
+self_modulate = Color(1, 1, 1, 0.34902)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.695938
+anchor_right = 1.0
+anchor_bottom = 1.76719
+offset_top = 32.0
+offset_right = 1.0
+offset_bottom = -781.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.00367116, 0.00351717, 0.00311951, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="coin" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect6"]
+modulate = Color(0.811765, 0.811765, 0.811765, 1)
+position = Vector2(137.5, 612)
+texture = ExtResource("3_r7f28")
+
+[node name="Label" type="Label" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect6/coin"]
+offset_left = 17.0
+offset_top = -23.0
+offset_right = 97.0
+offset_bottom = 22.0
+text = "1500"
+label_settings = SubResource("LabelSettings_l6fxj")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Lock" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect6"]
+position = Vector2(316.25, 607.5)
+texture = ExtResource("4_pbc3x")
+
+[node name="Shadow" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect6"]
+position = Vector2(180, 432)
+scale = Vector2(1, 0.78)
+texture = ExtResource("6_mxkvc")
+
+[node name="name" type="Label" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect6"]
+layout_mode = 0
+offset_top = 20.0
+offset_right = 358.0
+offset_bottom = 123.0
+text = "SPRING"
+label_settings = SubResource("LabelSettings_wt554")
+horizontal_alignment = 1
+
+[node name="TextureRect7" type="Control" parent="CanvasLayer2/choices/levelPhotoHBox"]
+self_modulate = Color(0.716296, 0.716296, 0.716296, 1)
+anchors_preset = 0
+offset_left = 2700.0
+offset_right = 3059.0
+offset_bottom = 800.0
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect7"]
+layout_mode = 0
+offset_top = 118.0
+offset_right = 720.0
+offset_bottom = 1366.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_baygb")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect7"]
+self_modulate = Color(1, 1, 1, 0.34902)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.695938
+anchor_right = 1.0
+anchor_bottom = 1.76719
+offset_top = 32.0
+offset_right = 1.0
+offset_bottom = -781.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.00367116, 0.00351717, 0.00311951, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="coin" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect7"]
+modulate = Color(0.811765, 0.811765, 0.811765, 1)
+position = Vector2(137.5, 612)
+texture = ExtResource("3_r7f28")
+
+[node name="Label" type="Label" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect7/coin"]
+offset_left = 17.0
+offset_top = -23.0
+offset_right = 97.0
+offset_bottom = 22.0
+text = "2000"
+label_settings = SubResource("LabelSettings_l6fxj")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Lock" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect7"]
+position = Vector2(316.25, 607.5)
+texture = ExtResource("4_pbc3x")
+
+[node name="Shadow" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect7"]
+position = Vector2(180, 432)
+scale = Vector2(1, 0.78)
+texture = ExtResource("6_mxkvc")
+
+[node name="name" type="Label" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect7"]
+layout_mode = 0
+offset_top = 20.0
+offset_right = 358.0
+offset_bottom = 123.0
+text = "PALACE"
+label_settings = SubResource("LabelSettings_wt554")
+horizontal_alignment = 1
+
+[node name="TextureRect8" type="Control" parent="CanvasLayer2/choices/levelPhotoHBox"]
+self_modulate = Color(0.716296, 0.716296, 0.716296, 1)
+anchors_preset = 0
+offset_left = 3150.0
+offset_right = 3509.0
+offset_bottom = 800.0
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 2.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect8"]
+layout_mode = 0
+offset_top = 118.0
+offset_right = 720.0
+offset_bottom = 1366.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("13_yws7s")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect8"]
+self_modulate = Color(1, 1, 1, 0.34902)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.695938
+anchor_right = 1.0
+anchor_bottom = 1.76719
+offset_top = 32.0
+offset_right = 1.0
+offset_bottom = -781.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.00367116, 0.00351717, 0.00311951, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="coin" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect8"]
+modulate = Color(0.813258, 0.813258, 0.813258, 1)
+position = Vector2(137.5, 612)
+texture = ExtResource("3_r7f28")
+
+[node name="Label" type="Label" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect8/coin"]
+offset_left = 17.0
+offset_top = -23.0
+offset_right = 97.0
+offset_bottom = 22.0
+text = "3000"
+label_settings = SubResource("LabelSettings_l6fxj")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Lock" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect8"]
+position = Vector2(316.25, 607.5)
+texture = ExtResource("4_pbc3x")
+
+[node name="Shadow" type="Sprite2D" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect8"]
+position = Vector2(180, 432)
+scale = Vector2(1, 0.78)
+texture = ExtResource("6_mxkvc")
+
+[node name="name" type="Label" parent="CanvasLayer2/choices/levelPhotoHBox/TextureRect8"]
+layout_mode = 0
+offset_top = 20.0
+offset_right = 358.0
+offset_bottom = 123.0
+text = "HALLOWEEN"
+label_settings = SubResource("LabelSettings_wt554")
+horizontal_alignment = 1
+
+[node name="tone" type="ColorRect" parent="CanvasLayer2"]
+offset_right = 360.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="glow" type="ColorRect" parent="CanvasLayer2"]
+visible = false
+offset_right = 360.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="vignette" type="ColorRect" parent="CanvasLayer2"]
+visible = false
+offset_right = 360.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Node2D" parent="CanvasLayer2" instance=ExtResource("10_g0txg")]
+modulate = Color(0.956863, 0.956863, 0.956863, 1)
+position = Vector2(314.00003, 39.999996)
+scale = Vector2(0.8, 0.8)
+
+[node name="buttonHBox" type="Node2D" parent="CanvasLayer2"]
+modulate = Color(0.947199, 0.9472, 0.947199, 1)
+material = SubResource("ShaderMaterial_88goe")
+
+[node name="back" parent="CanvasLayer2/buttonHBox" instance=ExtResource("16_e0t8h")]
+modulate = Color(1.06364, 1.06364, 1.06364, 1)
+position = Vector2(45, 753)
+scale = Vector2(0.414594, 0.414594)
+idle_delay = 0.6
+modulate_diff = 0.0
+scale_diff = 0.0
+text = "BACK"
+
+[node name="play" parent="CanvasLayer2/buttonHBox" instance=ExtResource("16_e0t8h")]
+modulate = Color(1.07117, 1.07117, 1.07117, 1)
+position = Vector2(180, 745)
+scale = Vector2(0.747594, 0.747594)
+scale_diff = 0.03
+text = "PLAY"
+
+[node name="stage" parent="CanvasLayer2/buttonHBox" instance=ExtResource("16_e0t8h")]
+modulate = Color(1.06101, 1.06101, 1.06101, 1)
+position = Vector2(314, 757)
+scale = Vector2(0.414597, 0.414597)
+idle_delay = 0.6
+modulate_diff = 0.01
+scale_diff = 0.02
+text = "MODE"
+
+[node name="stageLocked" parent="CanvasLayer2/buttonHBox" instance=ExtResource("16_e0t8h")]
+visible = false
+modulate = Color(1.06432, 1.06432, 1.06432, 1)
+position = Vector2(314, 757)
+scale = Vector2(0.418098, 0.418098)
+scaleMul = 1.0
+modulateMul = 1.0
+modulate_diff = 0.0
+scale_diff = 0.0
+
+[node name="WoodenLock" type="Sprite2D" parent="CanvasLayer2/buttonHBox/stageLocked"]
+position = Vector2(-61.9589, 0)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("19_2cm7k")
+
+[node name="Label" type="Label" parent="CanvasLayer2/buttonHBox/stageLocked"]
+offset_left = -72.455
+offset_top = -36.5892
+offset_right = 127.545
+offset_bottom = 53.4108
+scale = Vector2(1, 1.15)
+pivot_offset = Vector2(100, 45)
+theme_override_font_sizes/font_size = 24
+text = "Lvl 13"
+label_settings = SubResource("LabelSettings_6nrdi")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="unlockScreen" parent="." instance=ExtResource("13_d8i5n")]
+visible = false
+
+[connection signal="button_pressed" from="CanvasLayer2/buttonHBox/back" to="." method="on_font_back_pressed"]
+[connection signal="button_pressed" from="CanvasLayer2/buttonHBox/play" to="." method="on_font_play_pressed"]
+[connection signal="button_pressed" from="CanvasLayer2/buttonHBox/stage" to="." method="on_font_level_pressed"]
+[connection signal="button_pressed" from="CanvasLayer2/buttonHBox/stageLocked" to="." method="_on_font_stage_locked_pressed"]
+[connection signal="useCoinPressed" from="unlockScreen" to="." method="_on_unlock_screen_use_coin_pressed"]

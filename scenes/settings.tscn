@@ -1,0 +1,250 @@
+[gd_scene load_steps=11 format=3 uid="uid://dybml6u7q6i4d"]
+
+[ext_resource type="Script" uid="uid://bn1tm4a6o27c4" path="res://scripts/settings.gd" id="1_le6lu"]
+[ext_resource type="Texture2D" uid="uid://cm1icn1e8rev3" path="res://photos/screens/settingsUnlockPanels.png" id="2_vetwv"]
+[ext_resource type="FontFile" uid="uid://bhnxla6o7q3sx" path="res://Baloo2-Bold.ttf" id="3_c7yy7"]
+[ext_resource type="Texture2D" uid="uid://18ev48cn4p82" path="res://photos/colourRects/red.png" id="3_w1cuv"]
+[ext_resource type="PackedScene" uid="uid://bga26vr5s8klh" path="res://scenes/button.tscn" id="8_bfn63"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0i52u"]
+blend_mode = 3
+
+[sub_resource type="LabelSettings" id="LabelSettings_dfrpi"]
+resource_local_to_scene = true
+font = ExtResource("3_c7yy7")
+font_size = 32
+font_color = Color(1, 0.921569, 0.698039, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kq2k1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y41n3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_lxbfw"]
+font_size = 24
+font_color = Color(0.999999, 0.977796, 0.915356, 1)
+
+[node name="Node2D" type="CanvasLayer"]
+script = ExtResource("1_le6lu")
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Node2D"]
+self_modulate = Color(1, 1, 1, 0.34902)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_force_pass_scroll_events = false
+color = Color(0.0941176, 0.0941176, 0.0941176, 1)
+
+[node name="Settings" type="Sprite2D" parent="Node2D"]
+position = Vector2(182, 386)
+scale = Vector2(1, 1.2)
+texture = ExtResource("2_vetwv")
+
+[node name="tone" type="ColorRect" parent="Node2D"]
+material = SubResource("CanvasItemMaterial_0i52u")
+offset_right = 360.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(1, 0.9, 0.78, 0.18)
+
+[node name="glow" type="ColorRect" parent="Node2D"]
+visible = false
+offset_right = 360.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="vignette" type="ColorRect" parent="Node2D"]
+visible = false
+offset_right = 360.0
+offset_bottom = 800.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Label" type="Label" parent="Node2D"]
+offset_left = 106.0
+offset_top = 240.0
+offset_right = 253.0
+offset_bottom = 292.0
+scale = Vector2(1, 1.1)
+text = "SETTINGS"
+label_settings = SubResource("LabelSettings_dfrpi")
+
+[node name="RED" type="Sprite2D" parent="Node2D"]
+self_modulate = Color(0.31982, 0.132994, 0.00577124, 0.341)
+position = Vector2(184, 329)
+scale = Vector2(0.9, 0.8)
+texture = ExtResource("3_w1cuv")
+
+[node name="Label" type="Label" parent="Node2D/RED"]
+offset_left = -132.222
+offset_top = -30.0
+offset_right = 14.7778
+offset_bottom = 22.0
+scale = Vector2(1, 1.2)
+text = "SOUNDS"
+label_settings = SubResource("LabelSettings_dfrpi")
+
+[node name="CheckBox" type="CheckBox" parent="Node2D/RED"]
+modulate = Color(1, 0.945098, 0.792157, 1)
+offset_left = 109.222
+offset_top = -22.0
+offset_right = 133.222
+offset_bottom = 2.0
+scale = Vector2(1.6, 1.6)
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_kq2k1")
+button_pressed = true
+flat = true
+
+[node name="RED2" type="Sprite2D" parent="Node2D"]
+self_modulate = Color(0.31982, 0.132994, 0.00577124, 0.341)
+position = Vector2(184, 403)
+scale = Vector2(0.9, 0.8)
+texture = ExtResource("3_w1cuv")
+
+[node name="Label" type="Label" parent="Node2D/RED2"]
+offset_left = -132.222
+offset_top = -30.0
+offset_right = 40.7778
+offset_bottom = 22.0
+scale = Vector2(1, 1.2)
+text = "MUSIC
+"
+label_settings = SubResource("LabelSettings_dfrpi")
+
+[node name="CheckBox2" type="CheckBox" parent="Node2D/RED2"]
+modulate = Color(1, 0.94583, 0.791242, 1)
+offset_left = 109.111
+offset_top = -21.0
+offset_right = 133.111
+offset_bottom = 3.0
+scale = Vector2(1.6, 1.6)
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_y41n3")
+button_pressed = true
+
+[node name="RED3" type="Sprite2D" parent="Node2D"]
+self_modulate = Color(0.31982, 0.132994, 0.00577124, 0.341)
+position = Vector2(184, 476)
+scale = Vector2(0.9, 0.8)
+texture = ExtResource("3_w1cuv")
+
+[node name="Label" type="Label" parent="Node2D/RED3"]
+offset_left = -132.222
+offset_top = -30.0
+offset_right = 40.7778
+offset_bottom = 22.0
+scale = Vector2(1, 1.2)
+text = "VIBRATION
+"
+label_settings = SubResource("LabelSettings_dfrpi")
+
+[node name="CheckBox2" type="CheckBox" parent="Node2D/RED3"]
+modulate = Color(1, 0.94583, 0.791242, 1)
+offset_left = 109.111
+offset_top = -21.0
+offset_right = 133.111
+offset_bottom = 3.0
+scale = Vector2(1.6, 1.6)
+mouse_default_cursor_shape = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_y41n3")
+button_pressed = true
+
+[node name="RED4" type="Sprite2D" parent="Node2D"]
+visible = false
+self_modulate = Color(0.31982, 0.132994, 0.00577124, 0.341)
+position = Vector2(184, 477)
+scale = Vector2(0.9, 0.8)
+texture = ExtResource("3_w1cuv")
+
+[node name="Label" type="Label" parent="Node2D/RED4"]
+offset_left = -132.222
+offset_top = -25.0
+offset_right = 40.7778
+offset_bottom = 27.0
+scale = Vector2(0.833, 1)
+text = "LANGUAGE"
+label_settings = SubResource("LabelSettings_dfrpi")
+
+[node name="menuBox" type="OptionButton" parent="Node2D/RED4"]
+offset_left = 58.0
+offset_top = -18.0
+offset_right = 145.0
+offset_bottom = 15.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.945098, 0.792157, 1)
+theme_override_fonts/font = ExtResource("3_c7yy7")
+theme_override_font_sizes/font_size = 15
+selected = 0
+item_count = 1
+popup/item_0/text = "English"
+popup/item_0/id = 0
+
+[node name="exit" type="TouchScreenButton" parent="Node2D"]
+self_modulate = Color(0.321569, 0.133333, 0.00392157, 0.341176)
+position = Vector2(304, 238)
+scale = Vector2(0.075, 0.31)
+texture_normal = ExtResource("3_w1cuv")
+
+[node name="Label" type="Label" parent="Node2D/exit"]
+offset_left = 157.0
+offset_top = 5.5
+offset_right = 227.0
+offset_bottom = 39.5
+scale = Vector2(15, 3)
+text = "x"
+label_settings = SubResource("LabelSettings_lxbfw")
+
+[node name="forGameArea" type="Node2D" parent="Node2D"]
+visible = false
+
+[node name="home" parent="Node2D/forGameArea" instance=ExtResource("8_bfn63")]
+modulate = Color(0.992253, 0.992253, 0.992253, 1)
+position = Vector2(113, 548)
+scale = Vector2(0.55274, 0.55274)
+scene = "res://scenes/beforeGame.tscn"
+modulate_diff = 0.0
+scale_diff = 0.0
+text = "HOME"
+
+[node name="retry" parent="Node2D/forGameArea" instance=ExtResource("8_bfn63")]
+modulate = Color(1.03497, 1.03497, 1.03497, 1)
+position = Vector2(257, 548)
+scale = Vector2(0.563239, 0.563239)
+scene = "res://scenes/gameArea.tscn"
+modulate_diff = 0.01
+scale_diff = 0.02
+text = "RETRY"
+
+[node name="forMainScreen" type="Node2D" parent="Node2D"]
+visible = false
+
+[node name="privacyPolicy" parent="Node2D/forMainScreen" instance=ExtResource("8_bfn63")]
+modulate = Color(0.992253, 0.992253, 0.992253, 1)
+position = Vector2(113, 548)
+scale = Vector2(0.55, 0.55)
+modulate_diff = 0.0
+scale_diff = 0.0
+
+[node name="restorePurchases" parent="Node2D/forMainScreen" instance=ExtResource("8_bfn63")]
+modulate = Color(1.03497, 1.03497, 1.03497, 1)
+position = Vector2(257, 548)
+scale = Vector2(0.55, 0.55)
+modulate_diff = 0.0
+scale_diff = 0.0
+
+[connection signal="pressed" from="Node2D/RED/CheckBox" to="." method="_on_sound_pressed"]
+[connection signal="pressed" from="Node2D/RED2/CheckBox2" to="." method="_on_music_pressed"]
+[connection signal="pressed" from="Node2D/RED3/CheckBox2" to="." method="_on_vibration_pressed"]
+[connection signal="pressed" from="Node2D/exit" to="." method="_on_exit_pressed"]
+[connection signal="button_pressed" from="Node2D/forGameArea/home" to="." method="_on_home_button_pressed"]
+[connection signal="button_pressed" from="Node2D/forGameArea/retry" to="." method="_on_retry_button_pressed"]
+[connection signal="button_pressed" from="Node2D/forMainScreen/privacyPolicy" to="." method="_on_privacy_policy_button_pressed"]
+[connection signal="button_pressed" from="Node2D/forMainScreen/restorePurchases" to="." method="_on_restore_purchases_button_pressed"]

@@ -1,0 +1,73 @@
+[gd_scene load_steps=7 format=3 uid="uid://c8pnm3q0ohu0l"]
+
+[ext_resource type="Script" uid="uid://bmm6j5j1ft3ws" path="res://scripts/coins.gd" id="1_30nou"]
+[ext_resource type="Texture2D" uid="uid://8lm1lxcl4wr3" path="res://photos/coins/coinBG.png" id="2_u48sv"]
+[ext_resource type="Texture2D" uid="uid://dldb6e0c6e6sq" path="res://photos/coins/purpleCoin.png" id="3_7siex"]
+[ext_resource type="FontFile" uid="uid://58a00s0st7ut" path="res://Baloo2-Medium.ttf" id="4_w27d1"]
+[ext_resource type="Texture2D" uid="uid://d221d7wbthrxg" path="res://photos/coins/goldCoin.png" id="5_ck48w"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vkfsk"]
+font = ExtResource("4_w27d1")
+font_size = 24
+font_color = Color(1, 0.978069, 0.913272, 1)
+outline_size = 1
+outline_color = Color(0.995254, 0.973401, 0.911935, 1)
+shadow_size = 3
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_30nou")
+
+[node name="CoinBg" type="Sprite2D" parent="."]
+position = Vector2(-0.666687, 8.333336)
+texture = ExtResource("2_u48sv")
+
+[node name="coinContainer" type="Node2D" parent="."]
+position = Vector2(-322.6667, -62.666664)
+
+[node name="purpleCoin" type="Node2D" parent="coinContainer"]
+position = Vector2(-17, 2.33333)
+
+[node name="purple" type="Sprite2D" parent="coinContainer/purpleCoin"]
+position = Vector2(312, 38)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("3_7siex")
+
+[node name="Label" type="Label" parent="coinContainer/purpleCoin"]
+offset_left = 328.0
+offset_top = 19.0
+offset_right = 382.0
+offset_bottom = 58.0
+text = "9999"
+label_settings = SubResource("LabelSettings_vkfsk")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="goldCoin" type="Node2D" parent="coinContainer"]
+position = Vector2(-16, 39.2222)
+
+[node name="gold" type="Sprite2D" parent="coinContainer/goldCoin"]
+position = Vector2(312, 38)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("5_ck48w")
+
+[node name="Label" type="Label" parent="coinContainer/goldCoin"]
+offset_left = 328.0
+offset_top = 19.0
+offset_right = 382.0
+offset_bottom = 58.0
+text = "9999"
+label_settings = SubResource("LabelSettings_vkfsk")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2(-306.66675, -56.666695)
+
+[node name="Button" type="TouchScreenButton" parent="Node2D"]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(256, 16)
+scale = Vector2(0.986928, 0.898148)
+texture_normal = ExtResource("2_u48sv")
+
+[connection signal="pressed" from="Node2D/Button" to="." method="_on_button_pressed"]

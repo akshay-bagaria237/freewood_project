@@ -1,0 +1,24 @@
+# 1. Godot Internal Cache
+.godot/
+
+# 2. Android Build Template
+# Do NOT ignore /android/ or /android/build/
+# We MUST track the Manifest and Gradle config for your plugins to work.
+
+# Ignore local SDK paths (machine specific)
+android/build/local.properties
+android/build/libs/
+
+# Ignore Gradle intermediate build files (Junk)
+android/build/.gradle/
+android/build/build/
+android/build/app/build/
+android/build/*/build/
+
+# 3. Security (Keep your keys secret!)
+*.keystore
+*.jks
+
+# 4. OS Junk
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://ceqmr2dhcu76p"]
+
+[ext_resource type="Shader" path="res://shaders/wood.gdshader" id="1_fboms"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_fboms")
+shader_parameter/holePos = PackedVector2Array()
+shader_parameter/holeDia = 10.25
+shader_parameter/borderDia = 0.0
+shader_parameter/scale = Vector2(1, 1)

@@ -1,0 +1,109 @@
+[gd_scene load_steps=11 format=3 uid="uid://qkanfxn3rm4x"]
+
+[ext_resource type="Script" uid="uid://dwujuwsi32ur0" path="res://scripts/stage_awarded.gd" id="1_5t38u"]
+[ext_resource type="Texture2D" uid="uid://erhee8hbynl6" path="res://photos/dailyRewards/panel.png" id="1_egh8x"]
+[ext_resource type="Texture2D" uid="uid://c1pvoaj3lmdhb" path="res://photos/dailyRewards/namePanel.png" id="2_xc85u"]
+[ext_resource type="FontFile" uid="uid://bhnxla6o7q3sx" path="res://Baloo2-Bold.ttf" id="3_5im7f"]
+[ext_resource type="Texture2D" uid="uid://18ev48cn4p82" path="res://photos/colourRects/red.png" id="4_bw0kk"]
+[ext_resource type="Texture2D" uid="uid://cwqlp2wdjneff" path="res://photos/stageSelectImages/splitSelect.png" id="5_0lctt"]
+[ext_resource type="Texture2D" uid="uid://cojtpgmy86vsu" path="res://photos/fontPhotos/shadow.png" id="6_hehhf"]
+[ext_resource type="PackedScene" uid="uid://bga26vr5s8klh" path="res://scenes/button.tscn" id="12_sn7tq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_sftm3"]
+line_spacing = -20.0
+font = ExtResource("3_5im7f")
+font_size = 30
+font_color = Color(0.999999, 0.988857, 0.762572, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_cqska"]
+font_size = 24
+font_color = Color(1, 0.995682, 0.880117, 1)
+
+[node name="Node2D" type="Node2D"]
+modulate = Color(1.2075535, 1.2075535, 1.25516, 1)
+position = Vector2(180, 400)
+scale = Vector2(0.9, 0.9)
+script = ExtResource("1_5t38u")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+self_modulate = Color(1, 1, 1, 0.34902)
+custom_minimum_size = Vector2(360, 800)
+offset_left = -200.0
+offset_top = -444.445
+offset_right = 160.0
+offset_bottom = 355.555
+scale = Vector2(1.11, 1.11)
+mouse_force_pass_scroll_events = false
+color = Color(0.0941176, 0.0941176, 0.0941176, 1)
+
+[node name="toolArea" type="Sprite2D" parent="."]
+position = Vector2(-1.33298, -21.8895)
+scale = Vector2(1, 1.02)
+texture = ExtResource("1_egh8x")
+
+[node name="NamePanel" type="Sprite2D" parent="."]
+modulate = Color(0.733333, 0.733333, 0.733333, 1)
+position = Vector2(0.889221, -281.111)
+scale = Vector2(0.2, 0.16)
+texture = ExtResource("2_xc85u")
+
+[node name="Label" type="Label" parent="."]
+modulate = Color(0.831373, 0.831373, 0.831373, 1)
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = -96.8888
+offset_top = -330.222
+offset_right = 95.1112
+offset_bottom = -228.222
+text = "MODE
+UNLOCKED"
+label_settings = SubResource("LabelSettings_sftm3")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="stage" type="Sprite2D" parent="."]
+position = Vector2(-2.2221985, -31.11142)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("5_0lctt")
+
+[node name="Shadow" type="Sprite2D" parent="stage"]
+position = Vector2(2.2221985, 0.08544922)
+scale = Vector2(1.08, 0.84)
+texture = ExtResource("6_hehhf")
+
+[node name="exit" type="TouchScreenButton" parent="."]
+visible = false
+self_modulate = Color(0.386232, 0.354076, 0.348312, 0.388235)
+position = Vector2(342.333, 190.445)
+scale = Vector2(0.073, 0.3)
+texture_normal = ExtResource("4_bw0kk")
+
+[node name="Label" type="Label" parent="exit"]
+offset_left = 62.4998
+offset_top = -18.1818
+offset_right = 117.5
+offset_bottom = 15.8182
+scale = Vector2(15, 3)
+text = "x"
+label_settings = SubResource("LabelSettings_cqska")
+
+[node name="tryNow" parent="." instance=ExtResource("12_sn7tq")]
+position = Vector2(-66.66667, 190.00003)
+scale = Vector2(0.55, 0.5)
+modulate_diff = 0.01
+scale_diff = 0.03
+text = "TRY NOW"
+
+[node name="continue" parent="." instance=ExtResource("12_sn7tq")]
+position = Vector2(66.66664, 190.00003)
+scale = Vector2(0.55, 0.5)
+modulate_diff = 0.015
+scale_diff = 0.04
+text = "CONTINUE"
+
+[connection signal="button_pressed" from="tryNow" to="." method="_on_try_now_button_pressed"]
+[connection signal="button_pressed" from="continue" to="." method="_on_continue_button_pressed"]

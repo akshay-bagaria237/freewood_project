@@ -1,0 +1,91 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Freewood"
+run/main_scene="res://scenes/beforeGame.tscn"
+config/quit_on_go_back=false
+config/features=PackedStringArray("4.5", "Mobile")
+boot_splash/bg_color=Color(0.162643, 0.136196, 0.0985126, 1)
+boot_splash/image="uid://bkr388si4o48f"
+config/icon="uid://cueq8rk2v82vf"
+config/show_image=true
+boot_splash/icon="uid://cueq8rk2v82vf"
+
+[autoload]
+
+Globals="*res://scripts/globals.gd"
+TransitionLayer="*res://scenes/transitionLayer.tscn"
+GlobalSounds="*res://scenes/globalSounds.tscn"
+Analytics="*res://scripts/analytics.gd"
+UrgentBadge="*res://scripts/urgent_badge.gd"
+Vibration="*res://scripts/vibration.gd"
+IapManager="*res://scripts/IAP_manager.gd"
+AdManager="*res://scripts/ad_manager.gd"
+sessionData="*res://scripts/session_data.gd"
+
+[display]
+
+window/size/viewport_width=360
+window/size/viewport_height=800
+window/stretch/mode="canvas_items"
+window/handheld/orientation=1
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/GodotGooglePlayBilling/plugin.cfg", "res://addons/InappReviewPlugin/plugin.cfg", "res://addons/admob/plugin.cfg")
+
+[input]
+
+left={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194319,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":0,"position":Vector2(0, 0),"global_position":Vector2(0, 0),"factor":1.0,"button_index":1,"canceled":false,"pressed":false,"double_click":false,"script":null)
+]
+}
+right={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194321,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+"up "={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194320,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+down={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194322,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+pointing/default_linear_damp=0.1
+
+[physics]
+
+common/max_physics_steps_per_frame=2
+2d/solver/solver_iterations=2
+common/physics_interpolation=true
+common/default_linear_damp=0.1
+common/default_angular_damp=1.0
+common/main_scene="res://scenes/gameArea.tscn"
+2d/max_physics_steps_per_frame=2
+2d/physics_ticks_per_second=120
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+limits/stretch/mode="viewport"

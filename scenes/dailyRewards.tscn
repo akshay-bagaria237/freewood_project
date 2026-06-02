@@ -1,0 +1,508 @@
+[gd_scene load_steps=22 format=3 uid="uid://m335lv4ibsah"]
+
+[ext_resource type="Script" uid="uid://cbnphnpfswdsp" path="res://scenes/daily_rewards.gd" id="1_trxr5"]
+[ext_resource type="Texture2D" uid="uid://erhee8hbynl6" path="res://photos/dailyRewards/panel.png" id="3_10od4"]
+[ext_resource type="Texture2D" uid="uid://18ev48cn4p82" path="res://photos/colourRects/red.png" id="3_ymcod"]
+[ext_resource type="Texture2D" uid="uid://c1pvoaj3lmdhb" path="res://photos/dailyRewards/namePanel.png" id="5_67sbq"]
+[ext_resource type="FontFile" uid="uid://bhnxla6o7q3sx" path="res://Baloo2-Bold.ttf" id="6_33dmo"]
+[ext_resource type="Texture2D" uid="uid://d221d7wbthrxg" path="res://photos/coins/goldCoin.png" id="6_xn2hx"]
+[ext_resource type="FontFile" uid="uid://58a00s0st7ut" path="res://Baloo2-Medium.ttf" id="8_3q4be"]
+[ext_resource type="Texture2D" uid="uid://duhwffhjfv0qa" path="res://photos/betterToolFolder/undo64.png" id="10_465no"]
+[ext_resource type="Texture2D" uid="uid://cnrpkyguogc3k" path="res://photos/dailyRewards/rewardTileWide.png" id="10_jrnx3"]
+[ext_resource type="Texture2D" uid="uid://bsqoprax56gpp" path="res://photos/betterToolFolder/addTime64.png" id="12_g1oex"]
+[ext_resource type="Texture2D" uid="uid://bx46w31cdx7hg" path="res://photos/betterToolFolder/removeScrew64.png" id="13_unaqo"]
+[ext_resource type="Texture2D" uid="uid://c7fm6mvgb2snw" path="res://photos/noAdsBg.png" id="14_aoykp"]
+[ext_resource type="PackedScene" uid="uid://bga26vr5s8klh" path="res://scenes/button.tscn" id="14_ibqtu"]
+[ext_resource type="Texture2D" uid="uid://s01wjsacnhfl" path="res://photos/screens/tutorialBox.png" id="15_7n2dq"]
+[ext_resource type="Texture2D" uid="uid://c6kiy633qa1a" path="res://photos/dailyRewards/rewardTile.png" id="15_sgg81"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_h3flf"]
+line_spacing = -21.0
+font = ExtResource("6_33dmo")
+font_size = 30
+font_color = Color(0.999999, 0.988857, 0.762572, 1)
+shadow_size = 4
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rqbes"]
+font_size = 24
+font_color = Color(1, 0.995682, 0.880117, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0gj1u"]
+font = ExtResource("8_3q4be")
+font_size = 20
+font_color = Color(1, 0.988235, 0.760784, 1)
+shadow_size = 3
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ef7kp"]
+line_spacing = -2.0
+font = ExtResource("8_3q4be")
+font_size = 20
+font_color = Color(1, 0.997439, 0.919607, 1)
+shadow_size = 2
+shadow_color = Color(0.266667, 0.121569, 0.00392157, 0.498039)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_yqkt8"]
+line_spacing = -7.0
+font_size = 17
+font_color = Color(1, 0.982404, 0.93156, 1)
+outline_size = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_8045x"]
+font = ExtResource("8_3q4be")
+font_size = 22
+font_color = Color(1, 0.993419, 0.842899, 1)
+
+[node name="Node2D" type="Node2D"]
+scale = Vector2(0.9, 0.9)
+script = ExtResource("1_trxr5")
+
+[node name="holderNode" type="Node2D" parent="."]
+position = Vector2(0, -17.7778)
+
+[node name="ColorRect" type="ColorRect" parent="holderNode"]
+self_modulate = Color(1, 1, 1, 0.34902)
+custom_minimum_size = Vector2(360, 800)
+offset_top = 17.7778
+offset_right = 360.0
+offset_bottom = 817.778
+scale = Vector2(1.11, 1.11)
+mouse_force_pass_scroll_events = false
+color = Color(0.0941176, 0.0941176, 0.0941176, 1)
+
+[node name="toolArea" type="Sprite2D" parent="holderNode"]
+position = Vector2(198.667, 440.333)
+scale = Vector2(1, 1.02)
+texture = ExtResource("3_10od4")
+
+[node name="NamePanel" type="Sprite2D" parent="holderNode"]
+modulate = Color(0.733333, 0.733333, 0.733333, 1)
+position = Vector2(198.667, 181.111)
+scale = Vector2(0.2, 0.16)
+texture = ExtResource("5_67sbq")
+
+[node name="Label" type="Label" parent="holderNode"]
+modulate = Color(0.831373, 0.831373, 0.831373, 1)
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = 100.889
+offset_top = 132.0
+offset_right = 292.889
+offset_bottom = 234.0
+text = "DAILY
+REWARDS"
+label_settings = SubResource("LabelSettings_h3flf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="exit" type="TouchScreenButton" parent="holderNode"]
+self_modulate = Color(0.386232, 0.354076, 0.348312, 0.388235)
+position = Vector2(326.778, 196)
+scale = Vector2(0.09, 0.371)
+texture_normal = ExtResource("3_ymcod")
+
+[node name="Label" type="Label" parent="holderNode/exit"]
+offset_left = 161.265
+offset_top = 5.7775
+offset_right = 216.265
+offset_bottom = 39.7775
+scale = Vector2(15, 3)
+text = "x"
+label_settings = SubResource("LabelSettings_rqbes")
+
+[node name="tilesBox" type="HBoxContainer" parent="holderNode"]
+offset_left = 16.6667
+offset_top = 77.5556
+offset_right = 16.6667
+offset_bottom = 77.5556
+pivot_offset = Vector2(329, 0)
+theme_override_constants/separation = 50
+
+[node name="RewardTile" type="Sprite2D" parent="holderNode/tilesBox"]
+modulate = Color(0.790064, 0.730745, 0.559986, 1)
+position = Vector2(87, 221.111)
+texture = ExtResource("15_sgg81")
+
+[node name="Label" type="Label" parent="holderNode/tilesBox/RewardTile"]
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = -20.1333
+offset_top = -47.0
+offset_right = 29.0166
+offset_bottom = -13.0
+text = "DAY 1"
+label_settings = SubResource("LabelSettings_0gj1u")
+horizontal_alignment = 1
+
+[node name="GoldCoin" type="Sprite2D" parent="holderNode/tilesBox/RewardTile"]
+modulate = Color(0.941176, 0.941176, 0.941176, 1)
+position = Vector2(0, -2)
+texture = ExtResource("6_xn2hx")
+
+[node name="Label2" type="Label" parent="holderNode/tilesBox/RewardTile"]
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = -20.1333
+offset_top = 13.0
+offset_right = 29.0166
+offset_bottom = 47.0
+text = "x50"
+label_settings = SubResource("LabelSettings_0gj1u")
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="holderNode/tilesBox/RewardTile"]
+visible = false
+offset_left = -44.0
+offset_top = -51.0
+offset_right = 44.0
+offset_bottom = 48.0
+color = Color(0.0282818, 0.0408384, 0, 0.524)
+
+[node name="RewardTile2" type="Sprite2D" parent="holderNode/tilesBox"]
+position = Vector2(183, 221.111)
+texture = ExtResource("15_sgg81")
+
+[node name="Label" type="Label" parent="holderNode/tilesBox/RewardTile2"]
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = -20.1333
+offset_top = -47.0
+offset_right = 29.0166
+offset_bottom = -13.0
+text = "DAY 2"
+label_settings = SubResource("LabelSettings_0gj1u")
+horizontal_alignment = 1
+
+[node name="GoldCoin" type="Sprite2D" parent="holderNode/tilesBox/RewardTile2"]
+modulate = Color(0.941176, 0.941176, 0.941176, 1)
+position = Vector2(0, -2)
+texture = ExtResource("6_xn2hx")
+
+[node name="Label2" type="Label" parent="holderNode/tilesBox/RewardTile2"]
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = -20.1333
+offset_top = 13.0
+offset_right = 29.0166
+offset_bottom = 47.0
+text = "x100"
+label_settings = SubResource("LabelSettings_0gj1u")
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="holderNode/tilesBox/RewardTile2"]
+visible = false
+offset_left = -39.0
+offset_top = -45.0
+offset_right = 37.0
+offset_bottom = 42.0
+color = Color(0.027451, 0.0392157, 0, 0.52549)
+
+[node name="RewardTile3" type="Sprite2D" parent="holderNode/tilesBox"]
+position = Vector2(279, 221.111)
+texture = ExtResource("15_sgg81")
+
+[node name="Label" type="Label" parent="holderNode/tilesBox/RewardTile3"]
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = -20.1333
+offset_top = -47.0
+offset_right = 29.0166
+offset_bottom = -13.0
+text = "DAY 3"
+label_settings = SubResource("LabelSettings_0gj1u")
+horizontal_alignment = 1
+
+[node name="undo" type="Sprite2D" parent="holderNode/tilesBox/RewardTile3"]
+position = Vector2(0, -2)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("10_465no")
+
+[node name="Label2" type="Label" parent="holderNode/tilesBox/RewardTile3"]
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = -20.1333
+offset_top = 13.0
+offset_right = 29.0166
+offset_bottom = 47.0
+text = "x3"
+label_settings = SubResource("LabelSettings_0gj1u")
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="holderNode/tilesBox/RewardTile3"]
+visible = false
+offset_left = -39.0
+offset_top = -45.0
+offset_right = 37.0
+offset_bottom = 42.0
+color = Color(0.027451, 0.0392157, 0, 0.52549)
+
+[node name="RewardTile4" type="Sprite2D" parent="holderNode/tilesBox"]
+position = Vector2(119, 331.111)
+texture = ExtResource("10_jrnx3")
+
+[node name="Label" type="Label" parent="holderNode/tilesBox/RewardTile4"]
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = -20.1333
+offset_top = -47.0
+offset_right = 29.0166
+offset_bottom = -13.0
+text = "DAY 4"
+label_settings = SubResource("LabelSettings_0gj1u")
+horizontal_alignment = 1
+
+[node name="GoldCoin" type="Sprite2D" parent="holderNode/tilesBox/RewardTile4"]
+modulate = Color(0.941176, 0.941176, 0.941176, 1)
+position = Vector2(0, -2)
+texture = ExtResource("6_xn2hx")
+
+[node name="Label2" type="Label" parent="holderNode/tilesBox/RewardTile4"]
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = -20.1333
+offset_top = 13.0
+offset_right = 29.0166
+offset_bottom = 47.0
+text = "x150"
+label_settings = SubResource("LabelSettings_0gj1u")
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="holderNode/tilesBox/RewardTile4"]
+visible = false
+offset_left = -50.0
+offset_top = -45.0
+offset_right = 47.0
+offset_bottom = 42.0
+color = Color(0.027451, 0.0392157, 0, 0.52549)
+
+[node name="RewardTile5" type="Sprite2D" parent="holderNode/tilesBox"]
+position = Vector2(247, 331.111)
+texture = ExtResource("10_jrnx3")
+
+[node name="Label" type="Label" parent="holderNode/tilesBox/RewardTile5"]
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = -20.1333
+offset_top = -47.0
+offset_right = 29.0166
+offset_bottom = -13.0
+text = "DAY 5"
+label_settings = SubResource("LabelSettings_0gj1u")
+horizontal_alignment = 1
+
+[node name="GoldCoin" type="Sprite2D" parent="holderNode/tilesBox/RewardTile5"]
+position = Vector2(0, -2)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("12_g1oex")
+
+[node name="Label2" type="Label" parent="holderNode/tilesBox/RewardTile5"]
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = -20.1333
+offset_top = 13.0
+offset_right = 29.0166
+offset_bottom = 47.0
+text = "x3
+"
+label_settings = SubResource("LabelSettings_0gj1u")
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="holderNode/tilesBox/RewardTile5"]
+visible = false
+offset_left = -50.0
+offset_top = -45.0
+offset_right = 47.0
+offset_bottom = 42.0
+color = Color(0.027451, 0.0392157, 0, 0.52549)
+
+[node name="RewardTile6" type="Sprite2D" parent="holderNode/tilesBox"]
+position = Vector2(120.111, 440.222)
+texture = ExtResource("10_jrnx3")
+
+[node name="Label" type="Label" parent="holderNode/tilesBox/RewardTile6"]
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = -20.1333
+offset_top = -47.0
+offset_right = 29.0166
+offset_bottom = -13.0
+text = "DAY 6"
+label_settings = SubResource("LabelSettings_0gj1u")
+horizontal_alignment = 1
+
+[node name="GoldCoin" type="Sprite2D" parent="holderNode/tilesBox/RewardTile6"]
+modulate = Color(0.941176, 0.941176, 0.941176, 1)
+position = Vector2(0, -2)
+texture = ExtResource("6_xn2hx")
+
+[node name="Label2" type="Label" parent="holderNode/tilesBox/RewardTile6"]
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = -20.1333
+offset_top = 13.0
+offset_right = 29.0166
+offset_bottom = 47.0
+text = "x250"
+label_settings = SubResource("LabelSettings_0gj1u")
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="holderNode/tilesBox/RewardTile6"]
+visible = false
+offset_left = -50.0
+offset_top = -45.0
+offset_right = 47.0
+offset_bottom = 42.0
+color = Color(0.027451, 0.0392157, 0, 0.52549)
+
+[node name="RewardTile7" type="Sprite2D" parent="holderNode/tilesBox"]
+position = Vector2(248.111, 440.222)
+texture = ExtResource("10_jrnx3")
+
+[node name="Label" type="Label" parent="holderNode/tilesBox/RewardTile7"]
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = -20.1333
+offset_top = -47.0
+offset_right = 29.0166
+offset_bottom = -13.0
+text = "DAY 7"
+label_settings = SubResource("LabelSettings_0gj1u")
+horizontal_alignment = 1
+
+[node name="GoldCoin" type="Sprite2D" parent="holderNode/tilesBox/RewardTile7"]
+position = Vector2(0, -2)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("13_unaqo")
+
+[node name="Label2" type="Label" parent="holderNode/tilesBox/RewardTile7"]
+anchors_preset = -1
+anchor_left = -0.177778
+anchor_right = 0.105556
+offset_left = -20.1333
+offset_top = 13.0
+offset_right = 29.0166
+offset_bottom = 47.0
+text = "x3"
+label_settings = SubResource("LabelSettings_0gj1u")
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="holderNode/tilesBox/RewardTile7"]
+visible = false
+offset_left = -50.0
+offset_top = -45.0
+offset_right = 47.0
+offset_bottom = 42.0
+color = Color(0.027451, 0.0392157, 0, 0.52549)
+
+[node name="claim2x" parent="holderNode" instance=ExtResource("14_ibqtu")]
+position = Vector2(191.667, 608.667)
+scale = Vector2(0.6, 0.5)
+scale_diff = 0.04
+text = "CLAIM 2x"
+
+[node name="claim" parent="holderNode" instance=ExtResource("14_ibqtu")]
+modulate = Color(0.88, 0.95, 0.95, 1)
+position = Vector2(190.667, 664.444)
+scale = Vector2(0.4, 0.356)
+modulate_diff = 0.005
+scale_diff = 0.005
+text = "CLAIM"
+
+[node name="coinsParent" type="Node2D" parent="holderNode"]
+
+[node name="softAskNode" type="Node2D" parent="holderNode"]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="holderNode/softAskNode"]
+custom_minimum_size = Vector2(360, 800)
+offset_top = 18.0
+offset_right = 400.0
+offset_bottom = 904.0
+color = Color(0, 0, 0, 0.314)
+
+[node name="panel" type="Sprite2D" parent="holderNode/softAskNode"]
+modulate = Color(0.862235, 0.793072, 0.715458, 1)
+position = Vector2(200, 430)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("14_aoykp")
+
+[node name="yes" parent="holderNode/softAskNode" instance=ExtResource("14_ibqtu")]
+position = Vector2(148.889, 483.333)
+scale = Vector2(0.45, 0.45)
+scale_diff = 0.04
+text = "YES"
+
+[node name="later" parent="holderNode/softAskNode" instance=ExtResource("14_ibqtu")]
+modulate = Color(0.8481, 0.903492, 0.911698, 1)
+position = Vector2(251.111, 482.222)
+scale = Vector2(0.45, 0.45)
+modulate_diff = 0.005
+scale_diff = 0.005
+text = "LATER"
+
+[node name="Label" type="Label" parent="holderNode/softAskNode"]
+modulate = Color(1.25, 1.25, 1.25, 1)
+offset_left = 100.0
+offset_top = 350.0
+offset_right = 298.0
+offset_bottom = 445.0
+text = "Enable notifications to 
+get an alert when your
+rewards are ready"
+label_settings = SubResource("LabelSettings_ef7kp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="forAdsDenied" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(200, 83.8889)
+scale = Vector2(1.1, 1.21)
+texture = ExtResource("15_7n2dq")
+
+[node name="label" type="Label" parent="forAdsDenied"]
+custom_minimum_size = Vector2(100, 100)
+offset_left = -177.0
+offset_top = -44.5454
+offset_right = 212.0
+offset_bottom = 55.4546
+scale = Vector2(0.9, 0.9)
+text = "GOAL:
+DROP ALL  BLOCKS"
+label_settings = SubResource("LabelSettings_yqkt8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="label2" type="Label" parent="forAdsDenied"]
+visible = false
+custom_minimum_size = Vector2(100, 100)
+offset_left = -195.0
+offset_top = 440.909
+offset_right = 194.0
+offset_bottom = 540.909
+scale = Vector2(1, 0.95)
+text = "TAP ANYWHERE TO CONTINUE ..."
+label_settings = SubResource("LabelSettings_8045x")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="holderNode/exit" to="." method="_on_exit_pressed"]
+[connection signal="button_pressed" from="holderNode/claim2x" to="." method="_on_claim_2x_pressed"]
+[connection signal="button_pressed" from="holderNode/claim" to="." method="_on_claim_pressed"]
